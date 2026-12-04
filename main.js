@@ -83,6 +83,14 @@
     ${x.link ? `<a class="vbtn xlink" href="${x.link.url}" target="_blank" rel="noopener">${ICON.ext}${x.link.label}</a>` : ""}</article>`);
 
   /* ---------- stats with count-up ---------- */
+  /* auto: count from data.js so the numbers never go stale */
+  const AUTO = {
+    articles: () => (S.publications || []).filter(p => /published/i.test(p.status || "Published")).length,
+    q1: () => (S.publications || []).filter(p => /q1/i.test(p.badge || "")).length,
+    talks: () => (S.conferences || []).length,
+    projects: () => (S.experience || []).filter(x => !x.supervisor).length
+  };
+  (S.stats || []).forEach(s => { if (s.auto && AUTO[s.auto] && s.value == null) s.value = AUTO[s.auto](); });
   $("stats").innerHTML = map(S.stats, s => `<div class="stat"><b data-v="${s.value}" data-s="${s.suffix || ""}">${reduce ? s.value + (s.suffix || "") : 0}</b><span>${s.label}</span></div>`);
   if (!reduce) {
     const countObs = new IntersectionObserver(es => es.forEach(e => {
@@ -286,4 +294,23 @@
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+  /* ---------- structured data for search engines (built from data.js) ---------- */
+  const site = "https://nayeem-econ.github.io/";
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: P.name,
+    url: site,
+    image: P.photo ? site + P.photo : undefined,
+    email: P.email ? "mailto:" + P.email : undefined,
+    jobTitle: P.title,
+    affiliation: P.affiliation ? { "@type": "Organization", name: P.affiliation } : undefined,
+    alumniOf: [...new Set((S.education || []).map(e => e.institution))].map(n => ({ "@type": "EducationalOrganization", name: n })),
+    knowsAbout: S.interests,
+    sameAs: LINKS.map(l => l.url)
+  });
+  document.head.appendChild(ld);
 }
