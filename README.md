@@ -23,6 +23,23 @@ Live address (after setup): **https://nayeem-econ.github.io**
 6. **Settings → Pages**-এ গিয়ে দেখুন: Source = "Deploy from a branch", Branch = `main` / `(root)` → **Save**।
 7. ১–৩ মিনিট পর https://nayeem-econ.github.io খুললেই সাইট দেখা যাবে।
 
+## ORCID থেকে নিজে নিজে আপডেট
+
+সাইট প্রতিবার খোলার সময় আপনার ORCID রেকর্ড (0000-0001-8731-4042) দেখে নেয়:
+
+- **নতুন পেপার:** ORCID-এ নতুন পেপার এলে সাইটের Publications-এ নিজেই যোগ হয়, সাথে Recent updates-এ একটা নিউজ লাইন, আর Journal articles সংখ্যাও বাড়ে। DOI থাকলে লেখকের নাম, জার্নাল, তারিখ Crossref থেকে আসে।
+- **Peer review:** ORCID-এ নতুন রিভিউ এলে "Peer review" তালিকায় নিজেই যোগ ও গণনা হয়।
+- data.js-এ আগে থেকে থাকা পেপার (DOI বা শিরোনাম মিলিয়ে) দুবার দেখাবে না।
+- ORCID বন্ধ থাকলে সাইট শুধু data.js দেখায়, কিছু ভাঙে না।
+
+ভালো রাখতে:
+1. ORCID-এ Crossref-এর auto-update অনুমতি চালু রাখুন (ORCID inbox-এ Crossref-এর মেসেজ এলে **Grant permission**)। তাহলে DOI-ওয়ালা নতুন পেপার নিজেই ORCID-এ আসে।
+2. DOI ছাড়া পেপার (যেমন JHSS) ORCID-এ **Works → Add → Add manually** দিয়ে যোগ করুন, লেখকদের নামসহ।
+3. Key finding, Scopus Q1 ব্যাজ বা PDF দেখাতে চাইলে পেপারটা data.js-এর `publications:`-এ যোগ করুন (DOI একই রাখুন)। তখন data.js-এর লেখাটাই দেখাবে।
+4. বন্ধ করতে: data.js-এ `orcidSync: true` বদলে `orcidSync: false`।
+
+ResearchGate ও Google Scholar-এর কোনো খোলা API নেই, তাই এগুলো থেকে স্বয়ংক্রিয় আপডেট সম্ভব নয়। ORCID-ই নির্ভরযোগ্য পথ।
+
 ## পরে আপডেট করা (মোবাইল থেকেও হয়)
 
 **নতুন পেপার/নিউজ যোগ করতে:**
