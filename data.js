@@ -28,6 +28,9 @@ window.SITE = {
     copyrightLink: "https://www.facebook.com/f.nhrahat",
     photo: "assets/img/profile.jpg",
     cv: "assets/cv/Nayeem_Pramanik_CV.pdf",
+    /* ORCID sync: new papers and peer reviews on your ORCID record appear on the site by themselves.
+       The ORCID iD is read from the ORCID link below. Write orcidSync: false to switch it off. */
+    orcidSync: true,
     bio: [
       "I am an applied economist working on aquaculture technology adoption, household welfare and the environment in Bangladesh. I am a PhD Fellow in the Department of Agricultural Economics at Bangladesh Agricultural University (BAU) and a Research Assistant on the <b>MIXTAPE</b> (Monitoring Impacts for Technology Adoption and Program Engagement in Bangladesh) project, funded by CGIAR's <b>SPIA</b> (Standing Panel on Impact Assessment) and jointly led by Cornell University and BAU. The project studies how farmers adopt CGIAR innovations in rice and aquaculture, and my work on it draws on Bangladesh Integrated Household Survey (BIHS) panel data.",
       "My expertise lies in applied time-series and panel-data econometrics, combined with primary household surveys and field-based project work. I completed my BSS (Honours) and MSS in Economics at Pabna University of Science and Technology, securing first position in both. Beyond research, I enjoy writing for my economics blog, travelling and exploring the world."
@@ -78,14 +81,14 @@ window.SITE = {
     {
       degree: "Master of Social Science (MSS) in Economics, Thesis Group",
       institution: "Pabna University of Science and Technology",
-      period: "2021 – 2022",
+      period: "2022 – 2023",
       grade: "CGPA 3.96 / 4.00 · First position",
       details: "Thesis: Economic Analysis of Brickfields Activities on Agricultural Production and Public Health: A Cross-Sectional Study of Pabna District in Bangladesh. Supervisor: Redwan Ahmed, Associate Professor."
     },
     {
       degree: "Bachelor of Social Science (BSS) Honours in Economics",
       institution: "Pabna University of Science and Technology",
-      period: "2017 – 2021",
+      period: "2018 – 2021",
       grade: "CGPA 3.84 / 4.00 · First position",
       details: "Final-year project: Exploring the Nexus between Environmental Degradation and Living Standard in Bangladesh: Evidence from ARDL and ECM Technique. Supervisor: Md. Nehal Hasnain."
     },
@@ -130,7 +133,7 @@ window.SITE = {
       role: "MSS Thesis",
       tag: "Master's thesis",
       org: "Economic Analysis of Brickfields Activities on Agricultural Production and Public Health: A Cross-Sectional Study of Pabna District in Bangladesh",
-      period: "2021 – 2022 · Department of Economics, PUST",
+      period: "2022 – 2023 · Department of Economics, PUST",
       details: "Studied how brickfield activities affect nearby farms and households in Pabna District, combining household survey data on crop production, healthcare spending and socio-economic wellbeing. The work led to a conference paper on the value of farm losses (2025) and a journal article on the hidden healthcare costs of brickfields (2026).",
       supervisor: "Redwan Ahmed, Associate Professor, Department of Economics, Pabna University of Science and Technology"
     },
@@ -138,7 +141,7 @@ window.SITE = {
       role: "BSS Project",
       tag: "Undergraduate project",
       org: "Exploring the Nexus between Environmental Degradation and Living Standard in Bangladesh: Evidence from ARDL and ECM Technique",
-      period: "2017 – 2021 · Department of Economics, PUST",
+      period: "2018 – 2021 · Department of Economics, PUST",
       details: "Time-series analysis of Bangladesh for 1990–2021 using ARDL bounds testing and an error-correction model to examine how energy consumption and living standards relate to CO₂ emissions. The project was published in PLOS Climate (2025).",
       supervisor: "Md. Nehal Hasnain, Assistant Professor, Department of Economics, Pabna University of Science and Technology"
     }
@@ -233,6 +236,12 @@ window.SITE = {
      { title: "Paper title", authors: "Pramanik, M. N. H., & Islam, A. H. M. S.", journal: "Journal name", status: "Under review", year: "2026" },
   */
   manuscripts: [
+  ],
+
+  /* PEER REVIEW — reviews on your ORCID record are added and counted automatically.
+     A line here is the fallback if ORCID cannot be reached; issn links it to the ORCID entry. */
+  peerReview: [
+    { journal: "PLOS ONE", publisher: "Public Library of Science", issn: "1932-6203", years: "2026", reviews: 1 }
   ],
 
   conferences: [

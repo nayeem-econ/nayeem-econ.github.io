@@ -188,6 +188,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .talks em{font-style:normal;font-weight:600;color:var(--gold)}
 .vbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--green);background:transparent;color:var(--green);font:600 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .vbtn svg{width:15px;height:15px}
+a.vbtn{text-decoration:none}
 .vbtn:hover{background:var(--green);color:#fff}
 
 /* updates ticker */
