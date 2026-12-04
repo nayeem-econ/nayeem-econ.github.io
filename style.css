@@ -334,6 +334,7 @@ input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;borde
 .f-copy:hover{color:#f0cf7a}
 
 /* responsive */
+@media (max-width:1420px){.nav a{padding:7px 8px}}
 @media (max-width:1240px){
   .nav{position:fixed;top:64px;right:12px;flex-direction:column;gap:2px;padding:10px;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);min-width:210px;display:none}
   .nav.open{display:flex}
@@ -347,6 +348,7 @@ input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;borde
   .profile{position:relative;top:0}
 }
 @media (max-width:640px){
+  .prose p{text-align:left;hyphens:manual}
   .brand small{display:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat:nth-child(3){border-left:0}
