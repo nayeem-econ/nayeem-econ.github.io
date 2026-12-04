@@ -15,6 +15,7 @@
     award: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
     cert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h6"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-.5 2.5 2-1 2 1-.5-2.5"/></svg>'
   };
   const MAIL = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>';
@@ -91,14 +92,19 @@
     projects: () => (S.experience || []).filter(x => !x.supervisor).length
   };
   (S.stats || []).forEach(s => { if (s.auto && AUTO[s.auto] && s.value == null) s.value = AUTO[s.auto](); });
-  $("stats").innerHTML = map(S.stats, s => `<div class="stat"><b data-v="${s.value}" data-s="${s.suffix || ""}">${reduce ? s.value + (s.suffix || "") : 0}</b><span>${s.label}</span></div>`);
+  $("stats").innerHTML = map(S.stats, s => `<div class="stat"><b${s.auto ? ` data-auto="${s.auto}"` : ""} data-v="${s.value}" data-s="${s.suffix || ""}"${reduce ? ' data-done="1"' : ""}>${reduce ? s.value + (s.suffix || "") : 0}</b><span>${s.label}</span></div>`);
+  /* used by the ORCID sync to raise a number after the page has loaded */
+  const setStat = (key, v) => {
+    const b = $("stats").querySelector(`b[data-auto="${key}"]`); if (!b || v <= +b.dataset.v) return;
+    b.dataset.v = v; if (b.dataset.done) b.textContent = v + b.dataset.s;
+  };
   if (!reduce) {
     const countObs = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       countObs.disconnect();
       e.target.querySelectorAll("b").forEach(b => {
-        const v = +b.dataset.v, t0 = performance.now();
-        const step = t => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(v * (1 - Math.pow(1 - k, 3))) + b.dataset.s; if (k < 1) requestAnimationFrame(step); };
+        const t0 = performance.now();
+        const step = t => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(+b.dataset.v * (1 - Math.pow(1 - k, 3))) + b.dataset.s; if (k < 1) requestAnimationFrame(step); else b.dataset.done = "1"; };
         requestAnimationFrame(step);
       });
     }), { threshold: .4 });
@@ -117,16 +123,16 @@
     <div class="py"><b>${p.year || ""}</b>${p.date ? `<small>${p.date}</small>` : ""}</div>
     <div>
       <div class="ptop"><div class="ptags"><span class="st ${review ? "press" : ""}">${p.status || (review ? "Under review" : "Published")}</span>${p.badge ? `<span class="st q">${p.badge}</span>` : ""}</div>
-        ${p.doi ? `<a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI: ${p.doi}${ICON.ext}</a>` : p.pdf ? `<a class="doi" href="${p.pdf}" target="_blank" rel="noopener">Read PDF${ICON.ext}</a>` : ""}</div>
+        ${p.doi ? `<a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI: ${p.doi}${ICON.ext}</a>` : p.pdf ? `<a class="doi" href="${p.pdf}" target="_blank" rel="noopener">Read PDF${ICON.ext}</a>` : p.url ? `<a class="doi" href="${p.url}" target="_blank" rel="noopener">View paper${ICON.ext}</a>` : ""}</div>
       <h3>${p.title}</h3>
       <p class="pa">${(p.authors || "").replace("Pramanik, M. N. H.", "<b>Pramanik, M. N. H.</b>")}</p>
       ${p.journal ? `<p class="pj">${p.journal}${p.details ? ` · ${p.details}` : ""}</p>` : ""}
       ${p.summary ? `<details><summary>Key finding</summary><p>${p.summary}</p></details>` : ""}
     </div></li>`;
-  $("pub-list").innerHTML = map(pubs, p => pubItem(p, false));
+  const drawPubs = () => { $("pub-list").innerHTML = map(pubs, p => pubItem(p, false)); $("n-pub").textContent = pubs.length; };
+  drawPubs();
   $("rev-list").innerHTML = map(revs, p => pubItem(p, true));
   if (revs.length) $("rev-empty").remove();
-  $("n-pub").textContent = pubs.length;
   $("n-rev").textContent = revs.length;
   $("pub-tabs").addEventListener("click", e => {
     const b = e.target.closest(".tab"); if (!b) return;
@@ -136,18 +142,31 @@
   });
   $("conf-list").innerHTML = map(S.conferences, c => `<li><span class="ic">${ICON.mic}</span><div><b>${c.title}</b><span><em>${c.date}</em> · ${c.event}</span></div>${certBtn(c.cert, c.title, "Certificate")}</li>`);
 
+  /* ---------- peer review ---------- */
+  const reviews = S.peerReview || [];
+  const ORCID = (P.orcid || ((LINKS.find(l => /orcid/i.test(l.label)) || {}).url || "")).match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/);
+  const orcidUrl = ORCID ? "https://orcid.org/" + ORCID[0] : "";
+  const drawReviews = () => {
+    $("peer-block").hidden = !reviews.length;
+    $("peer-list").innerHTML = map(reviews, r => `<li><span class="ic">${ICON.check}</span><div><b>${r.journal}</b><span><em>${r.years || ""}</em>${r.years ? " · " : ""}Reviewer${r.reviews > 1 ? ` · ${r.reviews} reviews` : ""}${r.publisher ? " · " + r.publisher : ""}</span></div>${orcidUrl ? `<a class="vbtn" href="${orcidUrl}" target="_blank" rel="noopener">${ICON.ext}Verified on ORCID</a>` : ""}</li>`);
+  };
+  drawReviews();
+
   /* ---------- updates ticker ---------- */
   const news = S.news || [];
   const row = n => `<li><time>${n.date}</time><span>${n.text}</span></li>`;
-  if (!reduce && news.length > 4) {
-    $("news-list").innerHTML = map(news, row) + map(news, row).replace(/<li>/g, '<li aria-hidden="true">');
-    $("ticker").classList.add("run");
-    $("ticker").style.setProperty("--dur", news.length * 4.5 + "s");
-    $("ticker").tabIndex = 0;
-  } else {
-    $("news-list").innerHTML = map(news, row);
-    $("ticker").style.maxHeight = "none";
-  }
+  const drawNews = () => {
+    if (!reduce && news.length > 4) {
+      $("news-list").innerHTML = map(news, row) + map(news, row).replace(/<li>/g, '<li aria-hidden="true">');
+      $("ticker").classList.add("run");
+      $("ticker").style.setProperty("--dur", news.length * 4.5 + "s");
+      $("ticker").tabIndex = 0;
+    } else {
+      $("news-list").innerHTML = map(news, row);
+      $("ticker").style.maxHeight = "none";
+    }
+  };
+  drawNews();
 
   /* ---------- extra-curricular ---------- */
   if ((S.leadership || []).length) {
@@ -294,6 +313,111 @@
     if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-35% 0px -60% 0px" });
   document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+  /* ---------- ORCID sync ----------
+     A new paper that reaches the ORCID record (publishers send it there through Crossref)
+     appears on the site by itself, with its details taken from Crossref. Papers already in
+     data.js are matched by DOI or title and left as written. Peer reviews on ORCID update
+     the "Peer review" list. If ORCID cannot be reached, the page simply shows data.js. */
+  if (ORCID && P.orcidSync !== false) (async () => {
+    const api = "https://pub.orcid.org/v3.0/" + ORCID[0];
+    const get = async u => {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+      try { const r = await fetch(u, { headers: { Accept: "application/json" }, signal: c.signal }); return r.ok ? await r.json() : null; }
+      catch (e) { return null; } finally { clearTimeout(t); }
+    };
+    const esc = v => String(v == null ? "" : v).replace(/<[^>]*>/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const key = t => String(t || "").toLowerCase().replace(/<[^>]*>/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 80);
+    const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const initials = g => g.split(/[\s.\-]+/).filter(Boolean).map(x => x[0].toUpperCase() + ".").join(" ");
+    const authorList = a => {
+      const n = (a || []).map(x => x.family ? x.family + (x.given ? ", " + initials(x.given) : "") : x.name).filter(Boolean);
+      return n.length > 1 ? n.slice(0, -1).join(", ") + ", & " + n[n.length - 1] : n.join("");
+    };
+
+    const [works, peer] = await Promise.all([get(api + "/works"), get(api + "/peer-reviews")]);
+
+    /* publications */
+    const known = new Set();
+    pubs.concat(revs).forEach(p => { if (p.doi) known.add("doi:" + p.doi.toLowerCase()); known.add("t:" + key(p.title)); });
+    const found = [];
+    for (const g of (works && works.group) || []) {
+      const s = (g["work-summary"] || [])[0]; if (!s || !/^(journal-article|book-chapter|book)$/.test(s.type)) continue;
+      const doi = ((((g["external-ids"] || {})["external-id"]) || []).find(e => e["external-id-type"] === "doi") || {})["external-id-value"] || "";
+      const title = ((s.title || {}).title || {}).value || "";
+      const k = doi ? "doi:" + doi.toLowerCase() : "", t = "t:" + key(title);
+      if (!title || known.has(k) || known.has(t)) continue;
+      known.add(t); if (k) known.add(k);
+      const pd = s["publication-date"] || {}, v = x => +((pd[x] || {}).value) || 0;
+      found.push({ doi, title, journal: (s["journal-title"] || {}).value || "", y: v("year"), m: v("month"), d: v("day"), code: s["put-code"] });
+    }
+    const added = await Promise.all(found.map(async f => {
+      const p = { status: "Published", year: f.y ? String(f.y) : "", title: f.title, journal: f.journal, doi: f.doi, authors: "", details: "", url: "",
+        date: f.m ? MON[f.m - 1] : "", when: f.y ? new Date(f.y, (f.m || 1) - 1, f.d || 1) : null };
+      if (!f.doi) {
+        /* no DOI: take authors and the paper's web address from the ORCID entry itself */
+        const w = (await get(api + "/work/" + f.code)) || {};
+        const names = [...new Set((((w.contributors || {}).contributor) || []).map(x => ((x["credit-name"] || {}).value || "").trim()).filter(Boolean))];
+        p.authors = authorList(names.map(n => { const w = n.split(/\s+/); return { family: w.pop(), given: w.join(" ") }; }));
+        const u = (w.url || {}).value || "";
+        if (/^https?:\/\//.test(u)) p.url = u;
+      }
+      const c = f.doi ? ((await get("https://api.crossref.org/works/" + encodeURIComponent(f.doi))) || {}).message : null;
+      if (c) {
+        const on = ((c["published-online"] || c.issued || c.published || {})["date-parts"] || [[]])[0];
+        const iss = ((c.issued || c.published || {})["date-parts"] || [[]])[0];
+        p.title = (c.title || [])[0] || p.title;
+        p.journal = (c["container-title"] || [])[0] || p.journal;
+        p.authors = authorList(c.author);
+        if (iss[0] || on[0]) p.year = String(iss[0] || on[0]);
+        if (on[1]) { p.date = (on[2] ? on[2] + " " : "") + MON[on[1] - 1]; p.when = new Date(on[0], on[1] - 1, on[2] || 1); }
+        const pages = c.page || c["article-number"];
+        p.details = c.volume ? c.volume + (c.issue ? `(${c.issue})` : "") + (pages ? ", " + pages : "")
+          : on[1] ? `Published online ${on[2] ? on[2] + " " : ""}${MONTH[on[1] - 1]} ${on[0]}` : "";
+      }
+      ["title", "journal", "authors", "details", "year", "date", "doi", "url"].forEach(f => p[f] = esc(p[f]));
+      return p;
+    }));
+    if (added.length) {
+      /* newest first: by year, then by month where known */
+      const sk = q => (+q.year || 0) * 100 + (MON.indexOf((/([A-Z][a-z]{2})/.exec(q.date || "") || [])[1]) + 1);
+      added.forEach(p => { const i = pubs.findIndex(q => sk(q) < sk(p)); pubs.splice(i < 0 ? pubs.length : i, 0, p); });
+      drawPubs();
+      setStat("articles", pubs.filter(p => /published/i.test(p.status || "Published")).length);
+      /* a news line for papers from the last 12 months */
+      const newsDate = s => { const m = /([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/.exec(s || ""); return m ? new Date(+m[2], MON.indexOf(m[1])) : new Date(0); };
+      added.filter(p => p.when && Date.now() - p.when < 365 * 864e5).forEach(p => {
+        const d = new Date(p.when.getFullYear(), p.when.getMonth());
+        const plain = t => String(t).replace(/<[^>]*>/g, "").toLowerCase();
+        if (news.some(n => +newsDate(n.date) === +d && plain(n.text).includes(plain(p.journal)))) return; /* already written by hand */
+        const i = news.findIndex(n => newsDate(n.date) <= d);
+        news.splice(i < 0 ? news.length : i, 0, { date: MON[d.getMonth()] + " " + d.getFullYear(), text: `New paper published in <em>${p.journal}</em>: “${p.title}”.` });
+      });
+      drawNews();
+    }
+
+    /* peer review */
+    let changed = false;
+    for (const g of (peer && peer.group) || []) {
+      const sums = (g["peer-review-group"] || []).flatMap(x => x["peer-review-summary"] || []);
+      if (!sums.length) continue;
+      const issn = ((((g["external-ids"] || {})["external-id"]) || [])[0] || {})["external-id-value"] || "";
+      const id = issn.replace(/^issn:/i, "");
+      let r = reviews.find(x => x.issn && x.issn === id);
+      if (!r) {
+        const j = /^\d{4}-\d{3}[\dX]$/.test(id) ? ((((await get(`https://api.crossref.org/works?filter=issn:${id}&rows=1&select=container-title,publisher`)) || {}).message || {}).items || [])[0] : null;
+        const org = (sums[0]["convening-organization"] || {}).name || "";
+        r = { journal: esc((j && (j["container-title"] || [])[0]) || org || "Journal"), publisher: esc((j && j.publisher) || org), issn: id };
+        reviews.push(r);
+      }
+      const ys = sums.map(x => +((((x["completion-date"] || {}).year) || {}).value)).filter(Boolean);
+      r.reviews = Math.max(r.reviews || 0, sums.length);
+      if (ys.length) { const a = Math.min(...ys), b = Math.max(...ys); r.years = a === b ? String(a) : a + "–" + b; }
+      changed = true;
+    }
+    if (changed) drawReviews();
+  })();
 
   /* ---------- structured data for search engines (built from data.js) ---------- */
   const site = "https://nayeem-econ.github.io/";
