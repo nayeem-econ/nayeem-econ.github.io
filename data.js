@@ -28,6 +28,9 @@ window.SITE = {
     copyrightLink: "https://www.facebook.com/f.nhrahat",
     photo: "assets/img/profile.jpg",
     cv: "assets/cv/Nayeem_Pramanik_CV.pdf",
+    /* ORCID sync: new papers and peer reviews on your ORCID record appear on the site by themselves.
+       The ORCID iD is read from the ORCID link below. Write orcidSync: false to switch it off. */
+    orcidSync: true,
     bio: [
       "I am an applied economist working on aquaculture technology adoption, household welfare and the environment in Bangladesh. I am a PhD Fellow in the Department of Agricultural Economics at Bangladesh Agricultural University (BAU) and a Research Assistant on the <b>MIXTAPE</b> (Monitoring Impacts for Technology Adoption and Program Engagement in Bangladesh) project, funded by CGIAR's <b>SPIA</b> (Standing Panel on Impact Assessment) and jointly led by Cornell University and BAU. The project studies how farmers adopt CGIAR innovations in rice and aquaculture, and my work on it draws on Bangladesh Integrated Household Survey (BIHS) panel data.",
       "My expertise lies in applied time-series and panel-data econometrics, combined with primary household surveys and field-based project work. I completed my BSS (Honours) and MSS in Economics at Pabna University of Science and Technology, securing first position in both. Beyond research, I enjoy writing for my economics blog, travelling and exploring the world."
@@ -233,6 +236,12 @@ window.SITE = {
      { title: "Paper title", authors: "Pramanik, M. N. H., & Islam, A. H. M. S.", journal: "Journal name", status: "Under review", year: "2026" },
   */
   manuscripts: [
+  ],
+
+  /* PEER REVIEW — reviews on your ORCID record are added and counted automatically.
+     A line here is the fallback if ORCID cannot be reached; issn links it to the ORCID entry. */
+  peerReview: [
+    { journal: "PLOS ONE", publisher: "Public Library of Science", issn: "1932-6203", years: "2026", reviews: 1 }
   ],
 
   conferences: [
