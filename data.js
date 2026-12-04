@@ -58,6 +58,8 @@ window.SITE = {
   /* NEWS — add the newest line at the top */
   news: [
     { date: "Nov 2026", text: "Paper on maize income and rural poverty published in <em>Discover Sustainability</em>." },
+    { date: "Oct 2026", text: "Presented my PhD research proposal at the first PhD seminar, Department of Agricultural Economics, Bangladesh Agricultural University." },
+    { date: "Sep 2026", text: "Enumerator training began for the MIXTAPE national household survey, conducted with the DATA survey team." },
     { date: "Sep 2026", text: "Paper on financial vulnerability, diet and student mental health published in <em>Scientific Reports</em>." },
     { date: "Jun 2026", text: "Paper on the hidden healthcare costs of brickfields published in the <em>Journal of Humanities and Social Science, PUST</em>." },
     { date: "Sep 2025", text: "Joined the SPIA-funded MIXTAPE project (Cornell University and Bangladesh Agricultural University) as a Research Assistant." },
@@ -261,8 +263,8 @@ window.SITE = {
 
   awards: [
     { title: "First position, MSS in Economics", org: "Pabna University of Science and Technology", year: "2025" },
-    { title: "Mushtaq Rahman Scholarship (2022 and 2023)", org: "Department of Economics, PUST — for academic merit, leadership and extracurricular involvement", year: "2022–23" },
     { title: "First position, BSS (Honours) in Economics", org: "Pabna University of Science and Technology", year: "2023" },
+    { title: "Mushtaq Rahman Scholarship (2022 and 2023)", org: "Department of Economics, PUST — for academic merit, leadership and extracurricular involvement", year: "2022–23" },
     { title: "University Merit Scholarship, every year of the BSS programme", org: "Scholarship Section, Pabna University of Science and Technology (session 2017–18)", year: "" }
   ],
 
@@ -278,12 +280,16 @@ window.SITE = {
     { date: "Sep 2019", title: "Writing, Presenting, and Publishing Academic Papers", org: "South Asian Network on Economic Modeling (SANEM) · The World Bank", type: "Workshop", text: "Workshop on writing, presenting and publishing academic papers, held at SANEM, Dhaka.", cert: "assets/img/certificates/sanem-workshop-2019.jpg" }
   ],
 
-  /* STATS — the numbers in the counter strip */
+  /* STATS — the numbers in the counter strip.
+     auto: the number is counted from this file, so it stays correct when you add items:
+       "articles" = published papers, "q1" = papers whose badge says Q1,
+       "talks" = conference presentations, "projects" = experience entries without a supervisor.
+     To type a number yourself instead, remove auto and write value: 7 */
   stats: [
-    { value: 6, suffix: "",  label: "Journal articles" },
-    { value: 4, suffix: "",  label: "Scopus Q1 papers" },
-    { value: 2, suffix: "",  label: "Conference talks" },
-    { value: 3, suffix: "",  label: "Research projects" }
+    { auto: "articles", label: "Journal articles" },
+    { auto: "q1",       label: "Scopus Q1 papers" },
+    { auto: "talks",    label: "Conference talks" },
+    { auto: "projects", label: "Research projects" }
   ],
 
   /* EXPERTISE — icon can be: "chart", "field", "code" or "book" */
@@ -346,7 +352,7 @@ window.SITE = {
     { src: "assets/img/gallery/pust-farewell-award-2024.jpg", title: "Farewell 2024, Department of Economics, PUST", caption: "With the first-position award and graduate crest at the Farewell 2024 ceremony, Department of Economics, Pabna University of Science and Technology", category: "Certificates & Awards", place: "PUST, Pabna" }
   ],
 
-  /* REFERENCES — contact details are left out on purpose; add an email only with the person's permission */
+  /* REFERENCES — emails are shown publicly on the site; list an email only with the person's permission */
   references: [
     { name: "Prof. Dr. A. H. M. Saiful Islam", title: "Professor, Department of Agricultural Economics", org: "Bangladesh Agricultural University, Mymensingh", email: "saifulislam.econ@bau.edu.bd", photo: "assets/img/references/saiful-islam.jpg", relation: "PhD supervisor" },
     { name: "Redwan Ahmed", title: "Associate Professor, Department of Economics", org: "Pabna University of Science and Technology", email: "red1eco@yahoo.com", photo: "assets/img/references/redwan-ahmed.jpg", relation: "MSS thesis supervisor" },
