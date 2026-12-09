@@ -60,6 +60,7 @@ window.SITE = {
 
   /* NEWS — add the newest line at the top */
   news: [
+    { date: "Dec 2026", text: "Recognised by <em>PLOS One</em> as an active reviewer, with 2 papers reviewed for the journal since July 2026." },
     { date: "Nov 2026", text: "Paper on maize income and rural poverty published in <em>Discover Sustainability</em>." },
     { date: "Oct 2026", text: "Presented my PhD research proposal at the first PhD seminar, Department of Agricultural Economics, Bangladesh Agricultural University." },
     { date: "Sep 2026", text: "Enumerator training began for the MIXTAPE national household survey, conducted with the DATA survey team." },
@@ -239,9 +240,12 @@ window.SITE = {
   ],
 
   /* PEER REVIEW — reviews on your ORCID record are added and counted automatically.
-     A line here is the fallback if ORCID cannot be reached; issn links it to the ORCID entry. */
+     A line here is the fallback if ORCID cannot be reached; issn links it to the ORCID entry.
+     since: first review month. letter: the journal's confirmation letter as an image (shows "View letter"),
+     letterPdf: the same letter as a PDF (shows "PDF"). */
   peerReview: [
-    { journal: "PLOS ONE", publisher: "Public Library of Science", issn: "1932-6203", years: "2026", reviews: 1 }
+    { journal: "PLOS One", publisher: "Public Library of Science (PLOS)", issn: "1932-6203", years: "2026", reviews: 2, since: "July 2026",
+      letter: "assets/img/certificates/plos-one-reviewer-2026.jpg", letterPdf: "assets/docs/PLOS_One_Reviewer_Letter_2026.pdf" }
   ],
 
   conferences: [
