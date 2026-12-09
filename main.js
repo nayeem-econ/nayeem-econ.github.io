@@ -148,7 +148,14 @@
   const orcidUrl = ORCID ? "https://orcid.org/" + ORCID[0] : "";
   const drawReviews = () => {
     $("peer-block").hidden = !reviews.length;
-    $("peer-list").innerHTML = map(reviews, r => `<li><span class="ic">${ICON.check}</span><div><b>${r.journal}</b><span><em>${r.years || ""}</em>${r.years ? " · " : ""}Reviewer${r.reviews > 1 ? ` · ${r.reviews} reviews` : ""}${r.publisher ? " · " + r.publisher : ""}</span></div>${orcidUrl ? `<a class="vbtn" href="${orcidUrl}" target="_blank" rel="noopener">${ICON.ext}Verified on ORCID</a>` : ""}</li>`);
+    $("peer-list").innerHTML = map(reviews, r => {
+      const n = r.reviews || 1;
+      const what = `${r.since ? "Active reviewer" : "Reviewer"} · ${n} paper${n > 1 ? "s" : ""} reviewed${r.since ? " since " + r.since : ""}`;
+      const btns = certBtn(r.letter, `${r.journal} reviewer confirmation letter`, "View letter") +
+        (r.letterPdf ? `<a class="vbtn" href="${r.letterPdf}" target="_blank" rel="noopener">${ICON.ext}PDF</a>` : "") +
+        (orcidUrl ? `<a class="vbtn" href="${orcidUrl}" target="_blank" rel="noopener">${ICON.ext}Verified on ORCID</a>` : "");
+      return `<li><span class="ic">${ICON.check}</span><div><b>${r.journal}</b><span><em>${r.years || ""}</em>${r.years ? " · " : ""}${what}${r.publisher ? " · " + r.publisher : ""}</span></div><p class="btns">${btns}</p></li>`;
+    });
   };
   drawReviews();
 
