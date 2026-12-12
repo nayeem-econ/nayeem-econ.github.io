@@ -328,32 +328,34 @@ window.SITE = {
     { auto: "projects", label: "Research projects" }
   ],
 
-  /* EXPERTISE — icon can be: "chart", "field", "code" or "book" */
+  /* EXPERTISE — icon can be: "chart", "field", "code" or "book".
+     Each group has a short label and a list of tags. A plain sentence (in quotes) also works as an item. */
   expertise: [
     {
       icon: "chart", title: "Econometrics and impact analysis", sub: "Cross-section, time-series and panel data",
       items: [
-        "<b>Panel and causal methods:</b> panel-data models for technology adoption and household welfare.",
-        "<b>Time series:</b> ARDL bounds testing, error-correction models, Granger causality.",
-        "<b>Microeconometrics:</b> logit, probit and ordered probit, OLS with robust standard errors.",
-        "<b>Welfare and efficiency:</b> FGT poverty indices, bootstrap inference, data envelopment analysis."
+        { label: "Panel and causal methods", tags: ["Panel-data models", "Technology adoption", "Household welfare"] },
+        { label: "Time series", tags: ["ARDL bounds testing", "Error-correction models", "Granger causality"] },
+        { label: "Microeconometrics", tags: ["Logit and probit", "Ordered probit", "OLS with robust SEs"] },
+        { label: "Welfare and efficiency", tags: ["FGT poverty indices", "Bootstrap inference", "Data envelopment analysis"] }
       ]
     },
     {
       icon: "field", title: "Survey design and fieldwork", sub: "Primary household data in rural Bangladesh",
       items: [
-        "<b>Instruments:</b> questionnaire and interview-schedule design for farm households.",
-        "<b>Digital collection:</b> KoboToolbox and SurveyCTO forms, field-team supervision.",
-        "<b>Field experience:</b> surveys with rice, banana, maize and onion farmers in Pabna and Jamalpur.",
-        "<b>Data quality:</b> cleaning, coding and processing of field data for analysis."
+        { label: "Instruments", tags: ["Questionnaire design", "Interview schedules", "Farm households"] },
+        { label: "Digital collection", tags: ["KoboToolbox", "SurveyCTO", "Field-team supervision"] },
+        { label: "Field experience", tags: ["Rice", "Banana", "Maize", "Onion", "Pabna and Jamalpur"] },
+        { label: "Data quality", tags: ["Cleaning", "Coding", "Processing for analysis"] }
       ]
     },
     {
       icon: "code", title: "Software", sub: "Statistical and research tools",
       items: [
-        "<b>Statistics:</b> Stata, SPSS, R, EViews, Excel.",
-        "<b>Writing and references:</b> LaTeX, Zotero, Mendeley.",
-        "<b>Qualitative:</b> NVivo (trained)."
+        { label: "Statistics and econometrics", tags: ["Stata", "R", "EViews", "SPSS"] },
+        { label: "Spreadsheets and office", tags: ["Excel", "MS Word"] },
+        { label: "Writing and references", tags: ["LaTeX", "Zotero", "Mendeley"] },
+        { label: "Qualitative analysis", tags: ["NVivo (trained)"] }
       ]
     }
   ],

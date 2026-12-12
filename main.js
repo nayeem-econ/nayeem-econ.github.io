@@ -123,7 +123,8 @@
   /* ---------- expertise ---------- */
   $("x-grid").innerHTML = map(S.expertise, x => `<article class="x">
     <div class="x-head"><span class="x-ico">${ICON[x.icon] || ICON.book}</span><div><h3>${x.title}</h3><small>${x.sub || ""}</small></div></div>
-    <ul>${map(x.items, i => `<li>${i}</li>`)}</ul></article>`);
+    <dl>${map(x.items, i => typeof i === "string" ? `<div class="x-row"><dd class="x-txt">${i}</dd></div>`
+      : `<div class="x-row"><dt>${i.label}</dt><dd><ul class="x-tags">${map(i.tags || [], t => `<li>${t}</li>`)}</ul></dd></div>`)}</dl></article>`);
 
   /* ---------- publications ---------- */
   const pubs = S.publications || [];
