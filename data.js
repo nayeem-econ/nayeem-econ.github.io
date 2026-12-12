@@ -91,7 +91,7 @@ window.SITE = {
       institution: "Pabna University of Science and Technology",
       period: "2018 – 2021",
       grade: "CGPA 3.84 / 4.00 · First position",
-      details: "Final-year project: Exploring the Nexus between Environmental Degradation and Living Standard in Bangladesh: Evidence from ARDL and ECM Technique. Supervisor: Md. Nehal Hasnain."
+      details: "Final-year project: Exploring the Nexus between Environmental Degradation and Living Standard in Bangladesh: Evidence from ARDL and ECM Technique. Supervisor: Md. Nehal Hasnain, Assistant Professor."
     },
     {
       degree: "Higher Secondary Certificate (Science)",
