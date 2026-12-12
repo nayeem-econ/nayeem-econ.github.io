@@ -246,8 +246,8 @@ window.SITE = {
      With it, the numbers and date below update by themselves from the doc; the ones written
      here are only shown if the doc cannot be reached. */
   manuscriptDoc: {
-    url: "https://docs.google.com/document/d/1R2CCb9kBiJ4G8ZuzXrfA2087VfqfFnHmaLwAM5xBKvw/edit?usp=sharing",
-    countsUrl: "",
+    url: "https://docs.google.com/document/d/1WtdeBzV74h7vq5ScZkJAHriPFkRcQLBdnjHaGVOGME0/edit?usp=sharing",
+    countsUrl: "https://script.google.com/macros/s/AKfycbyAuA11FWqGAMxk9xcvHBnlFukouOATRtAqdymskyz2ZmMHPbpRJbRfqOHiO-ohL4iV/exec",
     updated: "12 Dec 2026",
     counts: [
       { key: "underReview", n: 5, label: "Under review" },
