@@ -27,6 +27,8 @@ window.SITE = {
     copyrightName: "Nayeem Hasan",
     copyrightLink: "https://www.facebook.com/f.nhrahat",
     photo: "assets/img/profile.jpg?v=2",
+    /* A small panel-data equation under your title. Write equation: "" to hide it. */
+    equation: 'Y<sub>it</sub> = α + <span class="b">β</span>X<sub>it</sub> + μ<sub>i</sub> + ε<sub>it</sub>',
     /* CV: kept in Google Drive with sharing set to Restricted. Visitors click "Request CV",
        Drive asks them to request access, and you approve the people you choose.
        To update the CV, upload the new PDF in Drive with "Manage versions", so this link stays the same.

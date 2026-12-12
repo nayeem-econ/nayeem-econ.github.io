@@ -42,6 +42,7 @@
   $("top-title").textContent = P.title || "";
   $("p-name").textContent = P.name || "";
   $("p-role").textContent = P.role || P.title || "";
+  if (P.equation) $("p-role").insertAdjacentHTML("afterend", `<p class="p-eq" aria-hidden="true"><span>${P.equation}</span></p>`);
   $("p-loc").textContent = P.location || "";
   $("p-badges").innerHTML = map(P.badges, b => `<span class="badge">${b}</span>`);
   if (P.honour) $("p-honour").innerHTML = `<span class="hi">${ICON.award}</span><div><b>${P.honour.title}</b><span>${P.honour.place}</span></div>`;
