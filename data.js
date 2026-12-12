@@ -249,7 +249,7 @@ window.SITE = {
     counts: [
       { n: 5, label: "Under review" },
       { n: 6, label: "Ready to submit" },
-      { n: 7, label: "In progress" }
+      { n: 9, label: "In progress" }
     ]
   },
 
