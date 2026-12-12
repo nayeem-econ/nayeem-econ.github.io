@@ -328,34 +328,34 @@ window.SITE = {
     { auto: "projects", label: "Research projects" }
   ],
 
-  /* EXPERTISE — icon can be: "chart", "field", "code" or "book".
-     Each group has a short label and a list of tags. A plain sentence (in quotes) also works as an item. */
+  /* EXPERTISE — card icon can be: "chart", "field", "code" or "book".
+     Each group has an icon, a short label and a list of tags. Group icons: layers, wave, sigma, scale,
+     clipboard, tablet, shield, bars, table, pen, quote. A plain sentence (in quotes) also works as an item. */
   expertise: [
     {
       icon: "chart", title: "Econometrics and impact analysis", sub: "Cross-section, time-series and panel data",
       items: [
-        { label: "Panel and causal methods", tags: ["Panel-data models", "Technology adoption", "Household welfare"] },
-        { label: "Time series", tags: ["ARDL bounds testing", "Error-correction models", "Granger causality"] },
-        { label: "Microeconometrics", tags: ["Logit and probit", "Ordered probit", "OLS with robust SEs"] },
-        { label: "Welfare and efficiency", tags: ["FGT poverty indices", "Bootstrap inference", "Data envelopment analysis"] }
+        { icon: "layers", label: "Panel and causal methods", tags: ["Panel-data models", "Technology adoption", "Household welfare"] },
+        { icon: "wave", label: "Time series", tags: ["ARDL bounds testing", "Error-correction models", "Granger causality"] },
+        { icon: "sigma", label: "Microeconometrics", tags: ["Logit and probit", "Ordered probit", "OLS with robust SEs"] },
+        { icon: "scale", label: "Welfare and efficiency", tags: ["FGT poverty indices", "Bootstrap inference", "Data envelopment analysis"] }
       ]
     },
     {
       icon: "field", title: "Survey design and fieldwork", sub: "Primary household data in rural Bangladesh",
       items: [
-        { label: "Instruments", tags: ["Questionnaire design", "Interview schedules", "Farm households"] },
-        { label: "Digital collection", tags: ["KoboToolbox", "SurveyCTO", "Field-team supervision"] },
-        { label: "Field experience", tags: ["Rice", "Banana", "Maize", "Onion", "Pabna and Jamalpur"] },
-        { label: "Data quality", tags: ["Cleaning", "Coding", "Processing for analysis"] }
+        { icon: "clipboard", label: "Instruments", tags: ["Questionnaire design", "Interview schedules", "Farm households"] },
+        { icon: "tablet", label: "Digital collection", tags: ["KoboToolbox", "SurveyCTO", "Field-team supervision"] },
+        { icon: "shield", label: "Data quality", tags: ["Cleaning", "Coding", "Processing for analysis"] }
       ]
     },
     {
       icon: "code", title: "Software", sub: "Statistical and research tools",
       items: [
-        { label: "Statistics and econometrics", tags: ["Stata", "R", "EViews", "SPSS"] },
-        { label: "Spreadsheets and office", tags: ["Excel", "MS Word"] },
-        { label: "Writing and references", tags: ["LaTeX", "Zotero", "Mendeley"] },
-        { label: "Qualitative analysis", tags: ["NVivo (trained)"] }
+        { icon: "bars", label: "Statistics and econometrics", tags: ["Stata", "R", "EViews", "SPSS"] },
+        { icon: "table", label: "Spreadsheets and office", tags: ["Excel", "MS Word"] },
+        { icon: "pen", label: "Writing and references", tags: ["LaTeX", "Zotero", "Mendeley"] },
+        { icon: "quote", label: "Qualitative analysis", tags: ["NVivo (trained)"] }
       ]
     }
   ],
