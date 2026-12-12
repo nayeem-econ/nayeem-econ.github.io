@@ -140,17 +140,34 @@
   if (MD.url) $("rev-list").insertAdjacentHTML("afterend", `<div class="mdoc">
     <div class="mdoc-head"><span class="ic">${ICON.lock}</span><div><h3>Manuscripts under review and in progress</h3>
       <p>The full list, with titles, co-authors, target journals and submission dates, is kept in a private Google Doc. It is shared view-only, on request.</p></div></div>
-    ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li><b>${c.n}</b><span>${c.label}</span></li>`)}</ul>` : ""}
+    ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li${c.key ? ` data-k="${c.key}"` : ""}><b>${c.n}</b><span>${c.label}</span></li>`)}</ul>` : ""}
     <ol class="mdoc-steps">
       <li>Press <b>Request access</b>. The document opens in Google Docs.</li>
       <li>Sign in with your Google account and send the access request.</li>
       <li>Once I approve it, you can open the document (view only).</li>
     </ol>
     <div class="mdoc-foot"><a class="vbtn solid" href="${MD.url}" target="_blank" rel="noopener">${ICON.lock}Request access</a>
-      <small>${MD.updated ? `Last updated ${MD.updated} · ` : ""}Access is granted by the author</small></div>
+      <small><span id="md-upd">${MD.updated ? `Last updated ${MD.updated} · ` : ""}</span>Access is granted by the author</small></div>
   </div>`);
   if (revs.length || MD.url) $("rev-empty").remove();
   $("n-rev").textContent = revs.length + mdTotal;
+  /* live numbers from the Google Doc (only counts and date are shared, never titles) */
+  if (MD.url && /^https:\/\/script\.google(usercontent)?\.com\//.test(MD.countsUrl || "")) (async () => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+    try {
+      const r = await fetch(MD.countsUrl, { signal: c.signal });
+      const d = r.ok ? await r.json() : null;
+      if (!d) return;
+      let total = revs.length;
+      document.querySelectorAll(".mdoc-n li").forEach(li => {
+        const v = d[li.dataset.k];
+        if (Number.isInteger(v) && v >= 0) li.querySelector("b").textContent = v;
+        total += +li.querySelector("b").textContent || 0;
+      });
+      $("n-rev").textContent = total;
+      if (typeof d.updated === "string" && /^\d{1,2} [A-Za-z]+ \d{4}$/.test(d.updated)) $("md-upd").textContent = `Last updated ${d.updated} · `;
+    } catch (e) { /* keep the numbers from data.js */ } finally { clearTimeout(t); }
+  })();
   $("pub-tabs").addEventListener("click", e => {
     const b = e.target.closest(".tab"); if (!b) return;
     [...$("pub-tabs").children].forEach(t => t.setAttribute("aria-selected", t === b));
