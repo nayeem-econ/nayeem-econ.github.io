@@ -148,7 +148,7 @@
   if (MD.url) $("rev-list").insertAdjacentHTML("afterend", `<div class="mdoc">
     <div class="mdoc-head"><span class="ic">${ICON.lock}</span><div><h3>Manuscripts under review and in progress</h3>
       <p>The full list, with titles, co-authors, target journals and submission dates, is kept in a private Google Doc. It is shared view-only, on request.</p></div></div>
-    ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li${c.key ? ` data-k="${c.key}"` : ""}><b>${c.n}</b><span>${c.label}</span></li>`)}</ul>` : ""}
+    ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li${c.key ? ` data-k="${c.key}"` : ""}><b>${c.n}</b><span>${c.label}</span>${c.note ? `<small>${c.note}</small>` : ""}</li>`)}</ul>` : ""}
     <ol class="mdoc-steps">
       <li>Press <b>Request access</b>. The document opens in Google Docs.</li>
       <li>Sign in with your Google account and send the access request.</li>
