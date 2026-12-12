@@ -239,6 +239,23 @@ window.SITE = {
   manuscripts: [
   ],
 
+  /* PRIVATE MANUSCRIPT LIST — a Google Doc kept on "Restricted" sharing (shown in the
+     "Under review & ongoing" tab). Visitors press "Request access"; approve them in Google Docs
+     as Viewer. Write url: "" to hide the card.
+     countsUrl: the web address of the doc's Apps Script (tools/google-doc-pipeline-sync.gs).
+     With it, the numbers and date below update by themselves from the doc; the ones written
+     here are only shown if the doc cannot be reached. */
+  manuscriptDoc: {
+    url: "https://docs.google.com/document/d/1WtdeBzV74h7vq5ScZkJAHriPFkRcQLBdnjHaGVOGME0/edit?usp=sharing",
+    countsUrl: "https://script.google.com/macros/s/AKfycbyAuA11FWqGAMxk9xcvHBnlFukouOATRtAqdymskyz2ZmMHPbpRJbRfqOHiO-ohL4iV/exec",
+    updated: "12 Dec 2026",
+    counts: [
+      { key: "underReview", n: 5, label: "Under review" },
+      { key: "ready",       n: 6, label: "Ready to submit" },
+      { key: "inProgress",  n: 9, label: "In progress" }
+    ]
+  },
+
   /* PEER REVIEW — reviews on your ORCID record are added and counted automatically.
      A line here is the fallback if ORCID cannot be reached; issn links it to the ORCID entry.
      since: first review month. letter: the journal's confirmation letter as an image (shows "View letter"),
