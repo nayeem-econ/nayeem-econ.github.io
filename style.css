@@ -82,11 +82,16 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .p-line{display:flex;justify-content:center;align-items:flex-start;gap:7px;margin:0 0 6px;font-size:12.5px;line-height:1.45;color:rgba(238,245,241,.86)}
 .p-line svg{flex:none;width:15px;height:15px;margin-top:2px;opacity:.85}
 .p-line a{color:#fff;overflow-wrap:anywhere}
-.p-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.p-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:16px -8px 0}
 .plink{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 7px;white-space:nowrap;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .2s,border-color .2s;color:#fff;text-decoration:none;font-size:11.5px;font-weight:600}
 .plink:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24)}
 .plink .li{display:grid;place-items:center;width:19px;height:19px;border-radius:5px;background:var(--c)}
 .plink .li svg{width:12.5px;height:12.5px;stroke:#fff;stroke-width:2.2}
+.plink{min-height:36px;padding:0 6px 0 5px;gap:7px;font-size:11.5px;letter-spacing:0}
+.plink>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.plink .bl{flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.plink .bl svg{width:14px;height:14px;fill:var(--c);stroke:none}
+.plink:hover .bl{box-shadow:0 0 0 2px rgba(220,188,120,.6)}
 .cv-btn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;min-height:42px;border-radius:10px;background:linear-gradient(180deg,#e6c986,var(--brass));color:#22190a;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px rgba(0,0,0,.4);transition:filter .2s}
 .cv-btn svg{width:17px;height:17px}
 .cv-btn:hover{filter:brightness(1.06)}
