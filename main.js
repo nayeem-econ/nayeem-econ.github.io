@@ -121,9 +121,23 @@
   }
 
   /* ---------- expertise ---------- */
+  const XI = {
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+    wave: '<path d="M3 15c2.5 0 2.5-6 5-6s2.5 8 5 8 2.5-10 5-10c1.5 0 2.2 1.6 3 3"/>',
+    sigma: '<path d="M18 5H6l6 7-6 7h12"/>',
+    scale: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="m5 8-2.5 6a2.5 2.5 0 0 0 5 0L5 8zm14 0-2.5 6a2.5 2.5 0 0 0 5 0L19 8z"/>',
+    clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>',
+    tablet: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/>',
+    shield: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/>',
+    bars: '<path d="M4 20h16M7 20v-6m5 6V8m5 12V4"/>',
+    table: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/>',
+    pen: '<path d="m4 20 4-1 11-11-3-3L5 16l-1 4z"/><path d="m14 7 3 3"/>',
+    quote: '<path d="M4 5h16v11H9l-5 4V5z"/>'
+  };
   $("x-grid").innerHTML = map(S.expertise, x => `<article class="x">
-    <div class="x-head"><span class="x-ico">${ICON[x.icon] || ICON.book}</span><div><h3>${x.title}</h3><small>${x.sub || ""}</small></div></div>
-    <ul>${map(x.items, i => `<li>${i}</li>`)}</ul></article>`);
+    <div class="x-head"><span class="x-ico">${ICON[x.icon] || ICON.book}</span><div><h3>${x.title}</h3>${x.sub ? `<p class="x-sub">${x.sub}</p>` : ""}</div></div>
+    <ul class="x-list">${map(x.items, i => typeof i === "string" ? `<li><span class="x-gi"></span><div>${i}</div></li>`
+      : `<li><span class="x-gi"><svg viewBox="0 0 24 24">${XI[i.icon] || XI.layers}</svg></span><div><b>${i.label}</b><p>${(i.tags || []).join(" · ")}</p></div></li>`)}</ul></article>`);
 
   /* ---------- publications ---------- */
   const pubs = S.publications || [];
