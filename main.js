@@ -121,10 +121,11 @@
   }
 
   /* ---------- expertise ---------- */
-  $("x-grid").innerHTML = map(S.expertise, x => `<article class="x">
-    <div class="x-head"><span class="x-ico">${ICON[x.icon] || ICON.book}</span><div><h3>${x.title}</h3><small>${x.sub || ""}</small></div></div>
-    <dl>${map(x.items, i => typeof i === "string" ? `<div class="x-row"><dd class="x-txt">${i}</dd></div>`
-      : `<div class="x-row"><dt>${i.label}</dt><dd><ul class="x-tags">${map(i.tags || [], t => `<li>${t}</li>`)}</ul></dd></div>`)}</dl></article>`);
+  $("x-grid").innerHTML = map(S.expertise, (x, n) => `<article class="x">
+    <div class="x-head"><span class="x-num">${String(n + 1).padStart(2, "0")}</span><span class="x-ico">${ICON[x.icon] || ICON.book}</span></div>
+    <h3>${x.title}</h3>${x.sub ? `<p class="x-sub">${x.sub}</p>` : ""}
+    <dl>${map(x.items, i => typeof i === "string" ? `<div class="x-row"><dd>${i}</dd></div>`
+      : `<div class="x-row"><dt>${i.label}</dt><dd>${(i.tags || []).map(t => `<span>${t}</span>`).join('<i aria-hidden="true"> · </i>')}</dd></div>`)}</dl></article>`);
 
   /* ---------- publications ---------- */
   const pubs = S.publications || [];
