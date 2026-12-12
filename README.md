@@ -40,6 +40,23 @@ Live address (after setup): **https://nayeem-econ.github.io**
 
 ResearchGate ও Google Scholar-এর কোনো খোলা API নেই, তাই এগুলো থেকে স্বয়ংক্রিয় আপডেট সম্ভব নয়। ORCID-ই নির্ভরযোগ্য পথ।
 
+## Under review তালিকা (Google Doc থেকে নিজে নিজে সংখ্যা)
+
+"Under review & ongoing" ট্যাবের পুরো তালিকা একটা Restricted Google Doc-এ থাকে। সাইটে শুধু সংখ্যা (Under review / Ready to submit / In progress) আর "Last updated" তারিখ দেখায়, আর সেগুলো ডক থেকেই নিজে আসে।
+
+**একবারের সেটআপ:**
+1. Google Doc খুলুন → **Extensions → Apps Script**।
+2. ভেতরের সব মুছে `tools/google-doc-pipeline-sync.gs` ফাইলের পুরো লেখা পেস্ট করুন → Save।
+3. উপরে function `setup` বেছে **Run** → অনুমতি চাইলে: অ্যাকাউন্ট → Advanced → Go to project → Allow।
+4. **Deploy → New deployment** → ⚙️ → **Web app** → Execute as: **Me**, Who has access: **Anyone** → Deploy।
+5. যে "Web app" লিংক আসে (শেষে `/exec`), সেটা data.js-এ `manuscriptDoc` অংশে `countsUrl: ""`-এর ভেতরে বসান।
+
+**পরে ডক আপডেট করতে:**
+- নতুন পেপার = সঠিক টেবিলে নতুন একটা row। খালি row গোনা হয় না।
+- সেকশনের শিরোনাম ("1. Under review", "2. Ready to submit", "3. In progress…", "4. PhD…") বদলাবেন না।
+- ডকের মেনু **Research pipeline → Refresh numbers and date** চাপলে ডকের উপরের সংখ্যা আর তারিখও ঠিক হয়।
+- সাইটে ৫ মিনিটের মধ্যে নতুন সংখ্যা দেখায়। Script-এর লিংকে শুধু সংখ্যা আর তারিখ থাকে, পেপারের নাম কখনো যায় না।
+
 ## পরে আপডেট করা (মোবাইল থেকেও হয়)
 
 **নতুন পেপার/নিউজ যোগ করতে:**

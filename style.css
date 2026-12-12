@@ -178,6 +178,21 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .pub details{margin-top:8px}
 .pub summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--green);width:fit-content}
 .pub details p{margin:6px 0 0;font-size:14.5px;max-width:80ch}
+.mdoc{margin-top:4px;padding:clamp(16px,2.6vw,24px);border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));background:linear-gradient(135deg,var(--gold-soft),var(--card2))}
+.mdoc-head{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.mdoc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--gold);border:1px solid var(--rule)}
+.mdoc .ic svg{width:22px;height:22px}
+.mdoc h3{font-size:19px}
+.mdoc-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.mdoc-n{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:10px}
+.mdoc-n li{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--rule)}
+.mdoc-n b{display:block;font:700 26px/1 "Source Serif 4",Georgia,serif;color:var(--green)}
+.mdoc-n span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.mdoc-steps{margin:16px 0 0;padding-left:22px;font-size:14.5px;display:grid;gap:4px}
+.mdoc-foot{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.mdoc-foot small{font-size:13px;color:var(--muted)}
+.vbtn.solid{background:var(--green);border-color:var(--green);color:light-dark(#fff,#0b1310);min-height:42px;padding:0 18px}
+.vbtn.solid:hover{filter:brightness(1.08)}
 .empty{margin:4px 0 0;padding:22px;border:1px dashed var(--rule);border-radius:14px;text-align:center;color:var(--muted);font-size:14.5px}
 .talks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .talks li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:12px;background:var(--card2);border:1px solid var(--rule)}
@@ -371,6 +386,9 @@ input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:0;borde
   .talks li{grid-template-columns:44px minmax(0,1fr)}
   .talks .vbtn{grid-column:2;justify-self:start}
   .talks .btns{grid-column:2;justify-content:flex-start}
+  .mdoc-n{gap:8px}
+  .mdoc-n li{padding:10px}
+  .mdoc-n span{font-size:13px}
   .news li{grid-template-columns:minmax(0,1fr);gap:2px}
   .contact-grid,.two-in{grid-template-columns:minmax(0,1fr)}
   .slide{flex-basis:100%}
