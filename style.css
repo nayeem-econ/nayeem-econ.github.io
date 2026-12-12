@@ -93,6 +93,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .cv-btn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;min-height:42px;border-radius:10px;background:linear-gradient(180deg,#e6c986,var(--brass));color:#22190a;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px rgba(0,0,0,.4);transition:filter .2s}
 .cv-btn svg{width:17px;height:17px}
 .cv-btn:hover{filter:brightness(1.06)}
+.cv-note{margin:8px 0 0;font-size:11.5px;color:rgba(237,243,239,.72)}
 
 /* cards */
 .content{display:grid;gap:clamp(16px,1.6vw,22px)}
