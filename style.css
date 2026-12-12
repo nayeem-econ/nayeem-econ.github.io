@@ -209,6 +209,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .mdoc-n li[data-k=ready]{--k:var(--gold)}
 .mdoc-n li[data-k=coauthored]{--k:light-dark(#2b5592,#8fb0e3)}
 .mdoc-n li[data-k=phd]{--k:light-dark(#17402f,#a9d4bf)}
+/* PhD tile: a small engraving-style mark of the three study species (SIS, GIFT tilapia, G3 rohu), tinted with the tile colour */
+.mdoc-n li[data-k=phd]{position:relative;overflow:hidden;isolation:isolate}
+.mdoc-n li[data-k=phd]::after{content:"";position:absolute;right:12px;top:12px;width:28%;max-width:104px;aspect-ratio:520/339;z-index:-1;pointer-events:none;background:var(--k);opacity:.24;
+  -webkit-mask:url(assets/img/phd-fish.webp) center/contain no-repeat;mask:url(assets/img/phd-fish.webp) center/contain no-repeat}
+@media (max-width:640px){.mdoc-n li[data-k=phd]::after{width:24%;right:8px;top:8px}}
 .mdoc-n b{display:block;font:700 clamp(30px,3.2vw,40px)/1 "Source Serif 4",Georgia,serif;color:var(--k);font-variant-numeric:lining-nums}
 .mdoc-n span{display:block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .mdoc-n small{display:block;margin-top:2px;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:13px;color:var(--muted)}
