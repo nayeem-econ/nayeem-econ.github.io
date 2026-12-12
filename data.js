@@ -255,9 +255,10 @@ window.SITE = {
     countsUrl: "https://script.google.com/macros/s/AKfycbyAuA11FWqGAMxk9xcvHBnlFukouOATRtAqdymskyz2ZmMHPbpRJbRfqOHiO-ohL4iV/exec",
     updated: "12 Dec 2026",
     counts: [
-      { key: "underReview", n: 5, label: "Under review" },
-      { key: "ready",       n: 6, label: "Ready to submit" },
-      { key: "inProgress",  n: 9, label: "In progress" }
+      { key: "underReview", n: 5,  label: "Under review",    note: "Submitted to journals" },
+      { key: "ready",       n: 6,  label: "Ready to submit", note: "Manuscripts complete" },
+      { key: "coauthored",  n: 6,  label: "Co-authored",     note: "In progress" },
+      { key: "phd",         n: 10, label: "PhD papers",      note: "First-author target" }
     ]
   },
 
