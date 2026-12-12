@@ -241,15 +241,18 @@ window.SITE = {
 
   /* PRIVATE MANUSCRIPT LIST — a Google Doc kept on "Restricted" sharing (shown in the
      "Under review & ongoing" tab). Visitors press "Request access"; approve them in Google Docs
-     as Viewer. When you update the doc, update the date and numbers here too.
-     Write url: "" to hide the card. */
+     as Viewer. Write url: "" to hide the card.
+     countsUrl: the web address of the doc's Apps Script (tools/google-doc-pipeline-sync.gs).
+     With it, the numbers and date below update by themselves from the doc; the ones written
+     here are only shown if the doc cannot be reached. */
   manuscriptDoc: {
     url: "https://docs.google.com/document/d/1R2CCb9kBiJ4G8ZuzXrfA2087VfqfFnHmaLwAM5xBKvw/edit?usp=sharing",
+    countsUrl: "",
     updated: "12 Dec 2026",
     counts: [
-      { n: 5, label: "Under review" },
-      { n: 6, label: "Ready to submit" },
-      { n: 9, label: "In progress" }
+      { key: "underReview", n: 5, label: "Under review" },
+      { key: "ready",       n: 6, label: "Ready to submit" },
+      { key: "inProgress",  n: 9, label: "In progress" }
     ]
   },
 
