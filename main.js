@@ -68,7 +68,8 @@
   if (P.copyrightLink) $("f-name2").href = P.copyrightLink; else $("f-name2").removeAttribute("href");
   $("f-role").textContent = (P.role || "") + (P.affiliation ? " · " + P.affiliation : "");
   $("f-year").textContent = new Date().getFullYear();
-  $("f-links").innerHTML = map(LINKS.filter(l => l.footer !== false), l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`);
+  $("f-links").innerHTML = `<a class="f-ic" href="mailto:${P.email}" aria-label="Email" title="Email">${lico("email")}</a>` +
+    map(LINKS.filter(l => l.footer !== false), l => `<a class="f-ic" href="${l.url}" target="_blank" rel="noopener" aria-label="${l.label}" title="${l.label}">${lico(KEY(l.label))}</a>`);
 
   /* "See all" helper */
   const limit = (el, n, total) => {
