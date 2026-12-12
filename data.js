@@ -27,7 +27,12 @@ window.SITE = {
     copyrightName: "Nayeem Hasan",
     copyrightLink: "https://www.facebook.com/f.nhrahat",
     photo: "assets/img/profile.jpg",
-    cv: "assets/cv/Nayeem_Pramanik_CV.pdf",
+    /* CV: kept in Google Drive with sharing set to Restricted. Visitors click "Request CV",
+       Drive asks them to request access, and you approve the people you choose.
+       To update the CV, upload the new PDF in Drive with "Manage versions", so this link stays the same.
+       Write cvLocked: false (and a file path in cv) for a plain download button instead. */
+    cv: "https://drive.google.com/file/d/1vmJ7CYNEdnPM3n_jxqTKcrRORlOghMDL/view?usp=sharing",
+    cvLocked: true,
     /* ORCID sync: new papers and peer reviews on your ORCID record appear on the site by themselves.
        The ORCID iD is read from the ORCID link below. Write orcidSync: false to switch it off. */
     orcidSync: true,

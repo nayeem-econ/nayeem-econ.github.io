@@ -50,7 +50,15 @@
   const linkBtns = `<a class="plink" href="mailto:${P.email}">${lico("email")}Email</a>` +
     map(LINKS, l => `<a class="plink" href="${l.url}" target="_blank" rel="noopener">${lico(KEY(l.label))}${l.label}</a>`);
   $("p-links").innerHTML = linkBtns;
-  if (P.cv) $("cv-btn").href = P.cv; else $("cv-btn").remove();
+  if (P.cv) {
+    const cvb = $("cv-btn");
+    cvb.href = P.cv;
+    if (P.cvLocked) {
+      cvb.innerHTML = ICON.lock + "Request CV";
+      cvb.title = "The CV opens in Google Drive. Request access there and it is shared once approved.";
+      cvb.insertAdjacentHTML("afterend", '<p class="cv-note">Shared on request · view-only once approved</p>');
+    }
+  } else $("cv-btn").remove();
   $("bio").innerHTML = map(P.bio, p => `<p>${p}</p>`);
   $("interests").innerHTML = map(S.interests, i => `<li>${i}</li>`);
 

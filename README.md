@@ -10,7 +10,7 @@ Live address (after setup): **https://nayeem-econ.github.io**
 | `index.html`, `style.css`, `main.js` | ওয়েবসাইটের ডিজাইন ও কোড (সাধারণত হাত দিতে হবে না) |
 | `cv.html` | data.js থেকে বানানো প্রিন্টযোগ্য CV |
 | `assets/img/profile.jpg` | প্রোফাইল ছবি |
-| `assets/cv/Nayeem_Pramanik_CV.pdf` | "Download CV" বাটনের PDF |
+| Google Drive (Restricted) | "Request CV" বাটনের CV; লিংক data.js-এর `cv:`-এ |
 | `assets/papers/` | পেপারের PDF |
 
 ## প্রথমবার লাইভ করা (একবারই)
@@ -86,7 +86,7 @@ ResearchGate ও Google Scholar-এর কোনো খোলা API নেই, 
 
 **Stats (৬, ৪, ২, ৩ সংখ্যাগুলো):** এগুলো এখন data.js থেকে নিজে নিজে গোনা হয় (পেপার, Q1 পেপার, কনফারেন্স, প্রজেক্ট)। নতুন পেপার যোগ করলে সংখ্যা নিজেই বাড়বে, হাতে বদলাতে হবে না। নিজে সংখ্যা লিখতে চাইলে `stats:` অংশে `auto: "..."` মুছে `value: 7` লিখুন।
 
-**CV PDF নতুন করতে:** Word-এ CV আপডেট করে PDF হিসেবে সেভ করুন → ফাইলের নাম হুবহু `Nayeem_Pramanik_CV.pdf` রেখে `assets/cv/`-এ আপলোড করে পুরনোটা বদলে দিন। (বিকল্প: সাইটের `/cv.html` খুলে Print → Save as PDF (A4); এটা data.js থেকে বানানো ছোট CV।)
+**CV (শুধু অনুমতি দিলে দেখা যায়):** CV এখন Google Drive-এ, শেয়ারিং **Restricted**। সাইটের "Request CV" বাটনে ক্লিক করলে Drive খোলে, সেখানে মানুষ access চায়, আপনার ইমেইলে অনুরোধ আসে, আপনি যাকে চান Viewer হিসেবে দেন। ডাউনলোড বন্ধ রাখতে: Share → ⚙️ → "Viewers and commenters can see the option to download, print, and copy" টিক তুলে দিন। **CV নতুন করতে:** Drive-এ ফাইলে ডান ক্লিক → File information → Manage versions → Upload new version। এতে লিংক একই থাকে, সাইটে কিছু বদলাতে হয় না। **CV-র PDF কখনো repo-তে আপলোড করবেন না**, repo public। (বিকল্প: সাইটের `/cv.html` খুলে Print → Save as PDF (A4); এটা data.js থেকে বানানো ছোট CV।)
 
 **ছবি আপলোডের আগে:** ফোনের বড় ছবি (৩–৫ MB) সরাসরি দেবেন না। আগে ছোট করুন (লম্বা দিকে ১২০০–১৬০০ pixel, ৪০০ KB-এর নিচে), যেমন https://squoosh.app দিয়ে। নইলে মোবাইলে সাইট ধীরে খোলে।
 
