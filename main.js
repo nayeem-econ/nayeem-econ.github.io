@@ -15,6 +15,7 @@
     award: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
     cert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h6"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-.5 2.5 2-1 2 1-.5-2.5"/></svg>'
   };
@@ -132,8 +133,24 @@
   const drawPubs = () => { $("pub-list").innerHTML = map(pubs, p => pubItem(p, false)); $("n-pub").textContent = pubs.length; };
   drawPubs();
   $("rev-list").innerHTML = map(revs, p => pubItem(p, true));
-  if (revs.length) $("rev-empty").remove();
-  $("n-rev").textContent = revs.length;
+  $("rev-list").hidden = !revs.length;
+  /* private Google Doc with the full manuscript list, view-only on request */
+  const MD = S.manuscriptDoc || {};
+  const mdTotal = MD.url ? (MD.counts || []).reduce((a, c) => a + (+c.n || 0), 0) : 0;
+  if (MD.url) $("rev-list").insertAdjacentHTML("afterend", `<div class="mdoc">
+    <div class="mdoc-head"><span class="ic">${ICON.lock}</span><div><h3>Manuscripts under review and in progress</h3>
+      <p>The full list, with titles, co-authors, target journals and submission dates, is kept in a private Google Doc. It is shared view-only, on request.</p></div></div>
+    ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li><b>${c.n}</b><span>${c.label}</span></li>`)}</ul>` : ""}
+    <ol class="mdoc-steps">
+      <li>Press <b>Request access</b>. The document opens in Google Docs.</li>
+      <li>Sign in with your Google account and send the access request.</li>
+      <li>Once I approve it, you can open the document (view only).</li>
+    </ol>
+    <div class="mdoc-foot"><a class="vbtn solid" href="${MD.url}" target="_blank" rel="noopener">${ICON.lock}Request access</a>
+      <small>${MD.updated ? `Last updated ${MD.updated} · ` : ""}Access is granted by the author</small></div>
+  </div>`);
+  if (revs.length || MD.url) $("rev-empty").remove();
+  $("n-rev").textContent = revs.length + mdTotal;
   $("pub-tabs").addEventListener("click", e => {
     const b = e.target.closest(".tab"); if (!b) return;
     [...$("pub-tabs").children].forEach(t => t.setAttribute("aria-selected", t === b));
