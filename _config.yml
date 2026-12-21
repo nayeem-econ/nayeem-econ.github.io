@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll. These files are notes for editing the site,
+# not pages for visitors, so they are left out of the live site (and out of Google).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - tools

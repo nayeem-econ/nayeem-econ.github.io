@@ -9,7 +9,7 @@ Live address (after setup): **https://nayeem-econ.github.io**
 | `data.js` | **সব লেখা এখানে।** পেপার, নিউজ, শিক্ষা, স্কিল—সব আপডেট এই একটা ফাইলে |
 | `index.html`, `style.css`, `main.js` | ওয়েবসাইটের ডিজাইন ও কোড (সাধারণত হাত দিতে হবে না) |
 | `cv.html` | data.js থেকে বানানো প্রিন্টযোগ্য CV |
-| `assets/img/profile.jpg` | প্রোফাইল ছবি |
+| `assets/img/md-nayeem-hasan-pramanik.jpg` | প্রোফাইল ছবি (নামে ফাইল, Google Images-এর জন্য) |
 | Google Drive (Restricted) | "Request CV" বাটনের CV; লিংক data.js-এর `cv:`-এ |
 | `assets/papers/` | পেপারের PDF |
 

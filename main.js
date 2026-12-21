@@ -495,22 +495,6 @@
     if (changed) drawReviews();
   })();
 
-  /* ---------- structured data for search engines (built from data.js) ---------- */
-  const site = "https://nayeem-econ.github.io/";
-  const ld = document.createElement("script");
-  ld.type = "application/ld+json";
-  ld.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: P.name,
-    url: site,
-    image: P.photo ? site + P.photo : undefined,
-    email: P.email ? "mailto:" + P.email : undefined,
-    jobTitle: P.title,
-    affiliation: P.affiliation ? { "@type": "Organization", name: P.affiliation } : undefined,
-    alumniOf: [...new Set((S.education || []).map(e => e.institution))].map(n => ({ "@type": "EducationalOrganization", name: n })),
-    knowsAbout: S.interests,
-    sameAs: LINKS.map(l => l.url)
-  });
-  document.head.appendChild(ld);
+  /* Structured data for search engines (ProfilePage + Person) is written by hand in the
+     <head> of index.html, so crawlers see it without running this script. */
 }

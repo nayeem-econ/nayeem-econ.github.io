@@ -26,7 +26,7 @@ window.SITE = {
     formEndpoint: "https://formsubmit.co/ajax/nayeem.econ@gmail.com",
     copyrightName: "Nayeem Hasan",
     copyrightLink: "https://www.facebook.com/f.nhrahat",
-    photo: "assets/img/profile.jpg?v=2",
+    photo: "assets/img/md-nayeem-hasan-pramanik.jpg",
     /* CV: kept in Google Drive with sharing set to Restricted. Visitors click "Request CV",
        Drive asks them to request access, and you approve the people you choose.
        To update the CV, upload the new PDF in Drive with "Manage versions", so this link stays the same.
