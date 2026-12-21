@@ -10,13 +10,14 @@ The owner writes in Bengali or Banglish. Reply in Bengali. Code, commit messages
 | File | Role |
 |---|---|
 | `data.js` | **All site content** in `window.SITE`. Almost every update is an edit here. |
-| `main.js` | Builds the whole page from `data.js`. Also: ORCID sync, Google Doc counts, gallery carousel, lightbox, contact form, theme, JSON-LD. |
-| `index.html` | Empty section shells and nav only (filled by `main.js`). |
+| `main.js` | Builds the whole page from `data.js`. Also: ORCID sync, Google Doc counts, gallery carousel, lightbox, contact form, theme. |
+| `index.html` | Section shells and nav (filled by `main.js`), plus the SEO head: meta tags and hand-written JSON-LD (`ProfilePage` + `Person`, with `sameAs` profile links). Keep the JSON-LD in step when `profile` or `links` in `data.js` change. The name, role and photo are also written statically so crawlers see them without JavaScript. |
 | `style.css` | Design. Header comment describes the visual idea. Uses `light-dark()` for both themes. |
 | `cv.html` | Printable A4 CV built from `data.js` (Print → Save as PDF). |
 | `tools/google-doc-pipeline-sync.gs` | Apps Script in the private manuscript Google Doc; serves only counts + date as JSON. |
 | `README.md` | Owner's update guide, in Bengali. Keep it in step when a workflow changes. |
-| `sitemap.xml` | Lists the home page, `cv.html` and every paper PDF. Add new PDFs here. |
+| `sitemap.xml` | Lists the home page (with the profile photo as an image entry), `cv.html` and every paper PDF. Add new PDFs here; update `lastmod` on content changes. |
+| `_config.yml` | Tells GitHub Pages (Jekyll) to leave `CLAUDE.md`, `README.md` and `tools/` off the live site. |
 
 Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/references/`, `assets/papers/` (paper PDFs), `assets/docs/` (letters).
 
@@ -46,7 +47,7 @@ Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/reference
 - File names: lowercase-kebab with place/event and year, e.g. `nikli-kishoreganj-field-survey-2026.jpg`.
 - Resize and compress with Python PIL before committing. Never commit phone originals (3–5 MB).
 - **Never commit the CV PDF**: the repo is public. The CV stays in Google Drive (Restricted); `profile.cv` holds its link.
-- After replacing `profile.jpg` or the favicons, bump the `?v=` query in `data.js` and `index.html`.
+- The profile photo is `assets/img/md-nayeem-hasan-pramanik.jpg` (the file name carries the name for Google Images). It is referenced in `data.js`, in `index.html` (static `src`, `og:image`, `twitter:image`, JSON-LD) and in `sitemap.xml`; change all of them together. To force a refresh after replacing it, add or bump a `?v=` query in `data.js` and the favicons' `?v=` in `index.html`.
 
 ## Automatic parts (do not break)
 
