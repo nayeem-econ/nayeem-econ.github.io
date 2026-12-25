@@ -13,7 +13,7 @@ The owner writes in Bengali or Banglish. Reply in Bengali. Code, commit messages
 | `main.js` | Builds the whole page from `data.js`. Also: ORCID sync, Google Doc counts, gallery carousel, lightbox, contact form, theme. |
 | `index.html` | Section shells and nav (filled by `main.js`), plus the SEO head: meta tags and hand-written JSON-LD (`ProfilePage` + `Person`, with `sameAs` profile links). Keep the JSON-LD in step when `profile` or `links` in `data.js` change. The name, role and photo are also written statically so crawlers see them without JavaScript. |
 | `style.css` | Design. Header comment describes the visual idea. Uses `light-dark()` for both themes. |
-| `cv.html` | Printable A4 CV built from `data.js` (Print → Save as PDF). |
+| `cv.html` | Printable A4 CV built from `data.js` by `cv.js` (Print → Save as PDF). |
 | `tools/google-doc-pipeline-sync.gs` | Apps Script in the private manuscript Google Doc; serves only counts + date as JSON. |
 | `README.md` | Owner's update guide, in Bengali. Keep it in step when a workflow changes. |
 | `sitemap.xml` | Lists the home page (with the profile photo as an image entry), `cv.html` and every paper PDF. Add new PDFs here; update `lastmod` on content changes. |
@@ -59,6 +59,12 @@ Charcoal panels (`--deep1..3`) on soft warm white, deep blue links and buttons (
 - **ORCID sync** (`orcidSync: true`): new works and peer reviews from ORCID 0000-0001-8731-4042 appear on load; Crossref fills details for DOIs. Existing papers are matched by DOI or title.
 - **Google Doc counts**: `main.js` fetches `manuscriptDoc.countsUrl` (must be a `script.google.com` URL). Doc section titles ("1. Under review", "2. Ready to submit", "3. In progress…", "4. PhD…") drive the counting.
 - **Contact form**: FormSubmit (`profile.formEndpoint`) with a honeypot field.
+
+## Security
+
+- `index.html` and `cv.html` carry a Content-Security-Policy meta tag. A new outside source (an API, font, image host or embed) is blocked until it is added there; the inline theme script in `index.html` is allowed by its sha256 hash, so recompute the hash if that line changes. Keep other scripts in files, not inline.
+- Text from ORCID and Crossref goes through `esc()` in `main.js` before it reaches the page.
+- Certificates and letters are public: cover parents' names, ID numbers, phone numbers and addresses with a solid box before committing.
 
 ## Working conventions
 
