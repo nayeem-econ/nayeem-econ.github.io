@@ -23,7 +23,7 @@ Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/reference
 
 ## Design
 
-Navy (`--accent`, `--deep1..3`) with one restrained gold accent (`--gold`, `--brass`) on cool white; no green (the owner found it unattractive). All colours are variables at the top of `style.css`; `cv.html` has its own copies. Source Serif 4 headings, Inter text. Running paragraphs are justified with hyphenation, except narrow ones (gallery captions, conference lines on phones).
+Charcoal panels (`--deep1..3`) on soft warm white, quiet blue links (`--accent`) and one restrained gold accent (`--gold`, `--brass`). The owner chose this for reading comfort after rejecting green and navy palettes; show real screenshots of options before changing it. Keep body text at 15.5–17px with line height about 1.7, in `--ink` or `--soft-ink`, not `--muted`. All colours are variables at the top of `style.css`; `cv.html` has its own copies. Source Serif 4 headings, Inter text. Running paragraphs are justified with hyphenation, except gallery captions and everything on phones (≤640px), where justifying leaves wide word gaps.
 
 ## Content rules for `data.js`
 
