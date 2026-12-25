@@ -36,6 +36,7 @@ Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/reference
 - Training entry: `{ date, title, org, type, text, cert }`. `cert` adds a "View certificate" button.
 - Conference entry: `{ title, cert, event, date }`.
 - Peer review: ORCID adds reviews by itself. The `data.js` line is the fallback; `issn` links the two.
+- `collaborate` is the invitation above the contact form (`title`, `text`, `items` of `{ icon, label, text }`; icons `people`, `chart`, `doc`, `compass`).
 - Reference emails are shown publicly: add one only with that person's permission.
 - Under review / ongoing papers are **not** listed by title. They live in the restricted Google Doc (`manuscriptDoc`). The counts in `data.js` are fallbacks only; the live numbers come from `countsUrl`.
 

@@ -335,6 +335,18 @@
     $("ref-list").innerHTML = map(S.references, r => `<div class="ref"><div class="av">${r.photo ? `<img src="${r.photo}" alt="${r.name}" loading="lazy">` : initials(r.name)}</div><h3>${r.name}</h3><p>${r.title}</p><p>${r.org}</p>${r.email ? `<a class="em" href="mailto:${r.email}">${MAIL}${r.email}</a>` : ""}<span class="rel">${r.relation}</span></div>`);
   } else $("references").remove();
 
+  /* ---------- collaboration invitation, above the contact form ---------- */
+  const CI = {
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.2.8 3.5 2.8 3.5 5.4"/>',
+    chart: '<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 5-6.5"/><path d="M15.5 6.5H19V10"/>',
+    doc: '<path d="M13 3H6v18h12V8z"/><path d="M13 3v5h5M9 12.5h6M9 16.5h4"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4z"/>'
+  };
+  const CO = S.collaborate;
+  if (CO && CO.text) $("collab").innerHTML = `<div class="co-tx"><h3>${CO.title}</h3><p>${CO.text}</p></div>
+    <ul>${map(CO.items, i => `<li><span class="co-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[i.icon] || CI.compass}</svg></span><div><b>${i.label}</b><span>${i.text || ""}</span></div></li>`)}</ul>`;
+  else $("collab").remove();
+
   /* ---------- blog ---------- */
   if (S.blog && S.blog.url) $("blog").innerHTML = `<h3>${S.blog.name}</h3><p>${S.blog.text}</p><a href="${S.blog.url}" target="_blank" rel="noopener">${S.blog.url.replace(/^https?:\/\//, "")} ↗</a>`;
   else $("blog").remove();
