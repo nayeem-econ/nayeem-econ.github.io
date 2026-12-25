@@ -7,15 +7,18 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const ICON = {
+    chart: '<svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-7"/></svg>',
+    field: '<svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10m6 10V6m6 14v-8"/><path d="M6 10c-2 0-3-1.5-3-3 2 0 3 1.5 3 3zm0 0c0-1.5 1-3 3-3 0 1.5-1 3-3 3zm6-4c-2 0-3-1.5-3-3 2 0 3 1.5 3 3zm0 0c0-1.5 1-3 3-3 0 1.5-1 3-3 3zm6 6c-2 0-3-1.5-3-3 2 0 3 1.5 3 3zm0 0c0-1.5 1-3 3-3 0 1.5-1 3-3 3z"/></svg>',
+    code: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M9 9l-2 2 2 2m6-4 2 2-2 2"/></svg>',
+    book: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+    mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     award: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>',
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
     ext: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
     cert: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10M7 12.5h6"/><circle cx="17" cy="17" r="3"/><path d="m15.5 19.5-.5 2.5 2-1 2 1-.5-2.5"/></svg>'
   };
-  /* colour icons: Microsoft Fluent UI System Icons (MIT), one file each in assets/img/icons/ */
-  const pic = n => `<img class="pic" src="assets/img/icons/${n}.svg" alt="" width="28" height="28">`;
-  const XP = { chart: "econometrics", field: "survey", code: "software", book: "education" };
   const MAIL = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>';
   const LINKS = (S.links || []).filter(l => l.url);
   /* small coloured icons for the profile buttons */
@@ -145,7 +148,7 @@
     quote: '<path d="M4 5h16v11H9l-5 4V5z"/>'
   };
   $("x-grid").innerHTML = map(S.expertise, x => `<article class="x">
-    <div class="x-head"><span class="x-ico">${pic(XP[x.icon] || XP.book)}</span><div><h3>${x.title}</h3>${x.sub ? `<p class="x-sub">${x.sub}</p>` : ""}</div></div>
+    <div class="x-head"><span class="x-ico">${ICON[x.icon] || ICON.book}</span><div><h3>${x.title}</h3>${x.sub ? `<p class="x-sub">${x.sub}</p>` : ""}</div></div>
     <ul class="x-list">${map(x.items, i => typeof i === "string" ? `<li><span class="x-gi"></span><div>${i}</div></li>`
       : `<li><span class="x-gi"><svg viewBox="0 0 24 24">${XI[i.icon] || XI.layers}</svg></span><div><b>${i.label}</b><p>${(i.tags || []).join(" · ")}</p></div></li>`)}</ul></article>`);
 
@@ -170,7 +173,7 @@
   const MD = S.manuscriptDoc || {};
   const mdTotal = MD.url ? (MD.counts || []).reduce((a, c) => a + (+c.n || 0), 0) : 0;
   if (MD.url) $("rev-list").insertAdjacentHTML("afterend", `<div class="mdoc">
-    <div class="mdoc-head"><span class="ic">${pic("private")}</span><div><h3>Manuscripts under review and in progress</h3>
+    <div class="mdoc-head"><span class="ic">${ICON.lock}</span><div><h3>Manuscripts under review and in progress</h3>
       <p>The full list, with titles, co-authors, target journals and submission dates, is kept in a private Google Doc. It is shared view-only, on request.</p></div></div>
     ${(MD.counts || []).length ? `<ul class="mdoc-n" style="--c:${Math.min(MD.counts.length, 4)}">${map(MD.counts, c => `<li${c.key ? ` data-k="${c.key}"` : ""}><b>${c.n}</b><span>${c.label}</span>${c.note ? `<small>${c.note}</small>` : ""}</li>`)}</ul>` : ""}
     <ol class="mdoc-steps">
@@ -206,7 +209,7 @@
     $("pub-list").hidden = b.dataset.p !== "pub";
     $("rev-panel").hidden = b.dataset.p !== "rev";
   });
-  $("conf-list").innerHTML = map(S.conferences, c => `<li><span class="ic">${pic("talk")}</span><div><b>${c.title}</b><span><em>${c.date}</em> · ${c.event}</span></div>${certBtn(c.cert, c.title, "Certificate")}</li>`);
+  $("conf-list").innerHTML = map(S.conferences, c => `<li><span class="ic">${ICON.mic}</span><div><b>${c.title}</b><span><em>${c.date}</em> · ${c.event}</span></div>${certBtn(c.cert, c.title, "Certificate")}</li>`);
 
   /* ---------- peer review ---------- */
   const reviews = S.peerReview || [];
@@ -220,7 +223,7 @@
       const btns = certBtn(r.letter, `${r.journal} reviewer confirmation letter`, "View letter") +
         (r.letterPdf ? `<a class="vbtn" href="${r.letterPdf}" target="_blank" rel="noopener">${ICON.ext}PDF</a>` : "") +
         (orcidUrl ? `<a class="vbtn" href="${orcidUrl}" target="_blank" rel="noopener">${ICON.ext}Verified on ORCID</a>` : "");
-      return `<li><span class="ic">${pic("review")}</span><div><b>${r.journal}</b><span><em>${r.years || ""}</em>${r.years ? " · " : ""}${what}${r.publisher ? " · " + r.publisher : ""}</span></div><p class="btns">${btns}</p></li>`;
+      return `<li><span class="ic">${ICON.check}</span><div><b>${r.journal}</b><span><em>${r.years || ""}</em>${r.years ? " · " : ""}${what}${r.publisher ? " · " + r.publisher : ""}</span></div><p class="btns">${btns}</p></li>`;
     });
   };
   drawReviews();
@@ -248,7 +251,7 @@
   } else $("beyond").remove();
 
   /* ---------- awards + training certificates ---------- */
-  $("award-list").innerHTML = map(S.awards, a => `<div class="aw"><span class="ic">${pic("award")}</span><div>${a.year ? `<em>${a.year}</em>` : ""}<b>${a.title}</b><span>${a.org}</span>${certBtn(a.cert, a.title)}</div></div>`);
+  $("award-list").innerHTML = map(S.awards, a => `<div class="aw"><span class="ic">${ICON.award}</span><div>${a.year ? `<em>${a.year}</em>` : ""}<b>${a.title}</b><span>${a.org}</span>${certBtn(a.cert, a.title)}</div></div>`);
   $("train-list").innerHTML = map(S.training, t => `<article class="cert">
     <div class="body">
       <div class="top">${t.date ? `<span class="date">${t.date}</span>` : ""}${t.type ? `<span class="type">${t.type}</span>` : ""}</div>
@@ -375,64 +378,6 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
 
-  /* ---------- collapsible sections ----------
-     Each section below opens on click and shows a short overview while closed. The overview is
-     built from data.js, so it stays current. Without JavaScript every section is simply open.
-     About and Contact always stay open. hidden="until-found" lets the browser's own page search
-     (Ctrl+F) find text in a closed section and open it. */
-  const cut = (t, n) => { t = String(t || "").replace(/<[^>]*>/g, ""); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t; };
-  const line = (main, side) => `<li><span>${main}</span>${side ? `<small>${side}</small>` : ""}</li>`;
-  const lines = h => h ? `<ul>${h}</ul>` : "";
-  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-  const SEC = {
-    education: () => lines(map((S.education || []).slice(0, 3), e => line(e.degree, e.grade || e.period))),
-    experience: () => lines(map((S.experience || []).filter(x => !x.supervisor).slice(0, 2), x => line(`${x.role}, ${cut(x.org.split(/ \(| — /)[0], 90)}`, x.period))),
-    expertise: () => `<p>${(S.expertise || []).map(x => x.title).join(" · ")}</p>`,
-    publications: () => lines(map(pubs.slice(0, 2), p => line(cut(p.title, 110), `${p.journal}, ${p.year}`))) +
-      `<p>${count(pubs.length, "journal article", "journal articles")} · ${count((S.conferences || []).length, "conference talk", "conference talks")}${reviews.length ? " · peer review" : ""}</p>`,
-    updates: () => lines(map(news.slice(0, 2), n => line(cut(n.text, 120), n.date))),
-    beyond: () => lines(map((S.leadership || []).flatMap(g => g.roles.map(r => [r, g])).slice(0, 1), ([r, g]) => line(`${r.role}, ${g.org.split(",")[0]}`, r.period))),
-    certification: () => lines(map((S.awards || []).slice(0, 2), a => line(a.title, a.year))) +
-      `<p>${count((S.awards || []).length, "award", "awards")} · ${count((S.training || []).length, "training certificate", "training certificates")}</p>`,
-    gallery: () => `<div class="thumbs">${map((S.gallery || []).slice(0, 5), g => `<img src="${g.src}" alt="" loading="lazy">`)}${(S.gallery || []).length > 5 ? `<span>+${S.gallery.length - 5}</span>` : ""}</div>`,
-    references: () => lines(map(S.references, r => line(r.name, r.relation)))
-  };
-  const secs = Object.keys(SEC).map(id => $(id)).filter(Boolean);
-  const drawBrief = id => { const s = $(id); if (s) s.querySelector(".sec-brief").innerHTML = SEC[id](); };
-  const allBtn = $("sec-all");
-  const setSec = (s, open) => {
-    const body = s.querySelector(".sec-body");
-    s.classList.toggle("is-open", open);
-    s.querySelector(".sec-btn").setAttribute("aria-expanded", open);
-    if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "until-found");
-    allBtn.textContent = secs.every(x => x.classList.contains("is-open")) ? "Collapse all" : "Expand all";
-  };
-  secs.forEach(s => {
-    const h = s.querySelector("h2"), eye = s.querySelector(".eyebrow"), body = document.createElement("div"), head = document.createElement("div");
-    body.className = "sec-body"; body.id = s.id + "-body";
-    while (h.nextSibling) body.append(h.nextSibling);
-    head.className = "sec-head";
-    head.innerHTML = `<span class="sec-ico">${pic(s.id)}</span><div class="sec-tx"></div><span class="sec-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`;
-    h.innerHTML = `<button type="button" class="sec-btn" aria-controls="${body.id}">${h.innerHTML}</button>`;
-    const brief = document.createElement("div"); brief.className = "sec-brief";
-    head.children[1].append(eye, h, brief);
-    s.classList.add("sec"); s.append(head, body);
-    drawBrief(s.id); setSec(s, false);
-    h.firstChild.addEventListener("click", () => setSec(s, !s.classList.contains("is-open")));
-    body.addEventListener("beforematch", () => setSec(s, true));
-  });
-  $("secbar").hidden = false;
-  allBtn.addEventListener("click", () => { const open = allBtn.textContent === "Expand all"; secs.forEach(s => setSec(s, open)); });
-  /* menu links and links such as /#publications open the section they point to */
-  const openHash = hash => { const s = secs.find(x => "#" + x.id === hash); if (s) setSec(s, true); return s; };
-  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) openHash(a.getAttribute("href")); });
-  addEventListener("hashchange", () => openHash(location.hash));
-  { const s = openHash(location.hash); if (s) s.scrollIntoView(); }
-  /* printing shows everything, then puts the page back as it was */
-  let closed = [];
-  addEventListener("beforeprint", () => { closed = secs.filter(s => !s.classList.contains("is-open")); closed.forEach(s => setSec(s, true)); });
-  addEventListener("afterprint", () => { closed.forEach(s => setSec(s, false)); closed = []; });
-
   /* ---------- mobile menu + active section ---------- */
   const nav = $("nav"), mb = $("menu-btn");
   const setMenu = o => { nav.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); };
@@ -526,7 +471,6 @@
         news.splice(i < 0 ? news.length : i, 0, { date: MON[d.getMonth()] + " " + d.getFullYear(), text: `New paper published in <em>${p.journal}</em>: “${p.title}”.` });
       });
       drawNews();
-      drawBrief("publications"); drawBrief("updates");
     }
 
     /* peer review */
@@ -548,7 +492,7 @@
       if (ys.length) { const a = Math.min(...ys), b = Math.max(...ys); r.years = a === b ? String(a) : a + "–" + b; }
       changed = true;
     }
-    if (changed) { drawReviews(); drawBrief("publications"); }
+    if (changed) drawReviews();
   })();
 
   /* Structured data for search engines (ProfilePage + Person) is written by hand in the
