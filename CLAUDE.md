@@ -21,6 +21,10 @@ The owner writes in Bengali or Banglish. Reply in Bengali. Code, commit messages
 
 Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/references/`, `assets/papers/` (paper PDFs), `assets/docs/` (letters).
 
+## Design
+
+Modern and minimal: neutral white/grey, hairline borders, Inter only, one accent colour (evergreen `--green` / `--solid`). No gradients, heavy shadows or second accent. Colour otherwise comes only from brand logos and the section icons, which are Fluent UI colour icons (MIT) in `assets/img/icons/`. A collapsible section's icon file is named after its section id.
+
 ## Content rules for `data.js`
 
 - **Newest item first** in every list (news, publications, gallery, training, conferences).
@@ -51,7 +55,7 @@ Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/reference
 
 ## Automatic parts (do not break)
 
-- **Collapsible sections**: every section except About and Contact starts closed, showing a short overview that `main.js` builds from `data.js` (the `SEC` table). A new section needs an entry there. Menu links and `/#section` links open their section. Closed content uses `hidden="until-found"`, so Ctrl+F still finds it; printing opens everything.
+- **Collapsible sections**: every section except About and Contact starts closed, showing a short overview that `main.js` builds from `data.js` (the `SEC` table). A new section needs an entry there and an icon in `assets/img/icons/`. Menu links and `/#section` links open their section. Closed content uses `hidden="until-found"`, so Ctrl+F still finds it; printing opens everything.
 - **ORCID sync** (`orcidSync: true`): new works and peer reviews from ORCID 0000-0001-8731-4042 appear on load; Crossref fills details for DOIs. Existing papers are matched by DOI or title.
 - **Google Doc counts**: `main.js` fetches `manuscriptDoc.countsUrl` (must be a `script.google.com` URL). Doc section titles ("1. Under review", "2. Ready to submit", "3. In progress…", "4. PhD…") drive the counting.
 - **Contact form**: FormSubmit (`profile.formEndpoint`) with a honeypot field.
