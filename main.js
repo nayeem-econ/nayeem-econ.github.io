@@ -378,6 +378,72 @@
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
 
+  /* ---------- collapsible sections ----------
+     Each section below opens on click and shows a short overview while closed. The overview is
+     built from data.js, so it stays current. Without JavaScript every section is simply open.
+     About and Contact always stay open. hidden="until-found" lets the browser's own page search
+     (Ctrl+F) find text in a closed section and open it. */
+  const cut = (t, n) => { t = String(t || "").replace(/<[^>]*>/g, ""); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t; };
+  const line = (main, side) => `<li><span>${main}</span>${side ? `<small>${side}</small>` : ""}</li>`;
+  const lines = h => h ? `<ul>${h}</ul>` : "";
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const SEC = {
+    education: ["book", () => lines(map((S.education || []).slice(0, 3), e => line(e.degree, e.grade || e.period)))],
+    experience: ["field", () => lines(map((S.experience || []).filter(x => !x.supervisor).slice(0, 2), x => line(`${x.role}, ${cut(x.org.split(/ \(| — /)[0], 90)}`, x.period)))],
+    expertise: ["chart", () => `<p>${(S.expertise || []).map(x => x.title).join(" · ")}</p>`],
+    publications: ["doc", () => lines(map(pubs.slice(0, 2), p => line(cut(p.title, 110), `${p.journal}, ${p.year}`))) +
+      `<p>${count(pubs.length, "journal article", "journal articles")} · ${count((S.conferences || []).length, "conference talk", "conference talks")}${reviews.length ? " · peer review" : ""}</p>`],
+    updates: ["bell", () => lines(map(news.slice(0, 2), n => line(cut(n.text, 120), n.date)))],
+    beyond: ["people", () => lines(map((S.leadership || []).flatMap(g => g.roles.map(r => [r, g])).slice(0, 1), ([r, g]) => line(`${r.role}, ${g.org.split(",")[0]}`, r.period)))],
+    certification: ["award", () => lines(map((S.awards || []).slice(0, 2), a => line(a.title, a.year))) +
+      `<p>${count((S.awards || []).length, "award", "awards")} · ${count((S.training || []).length, "training certificate", "training certificates")}</p>`],
+    gallery: ["photo", () => `<div class="thumbs">${map((S.gallery || []).slice(0, 5), g => `<img src="${g.src}" alt="" loading="lazy">`)}${(S.gallery || []).length > 5 ? `<span>+${S.gallery.length - 5}</span>` : ""}</div>`],
+    references: ["quote", () => lines(map(S.references, r => line(r.name, r.relation)))]
+  };
+  const SI = {
+    book: ICON.book, field: ICON.field, chart: ICON.chart, award: ICON.award,
+    doc: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>',
+    bell: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>',
+    people: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.2.8 3.5 2.8 3.5 5.4"/></svg>',
+    photo: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/></svg>',
+    quote: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg>'
+  };
+  const secs = Object.keys(SEC).map(id => $(id)).filter(Boolean);
+  const drawBrief = id => { const s = $(id); if (s) s.querySelector(".sec-brief").innerHTML = SEC[id][1](); };
+  const allBtn = $("sec-all");
+  const setSec = (s, open) => {
+    const body = s.querySelector(".sec-body");
+    s.classList.toggle("is-open", open);
+    s.querySelector(".sec-btn").setAttribute("aria-expanded", open);
+    if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "until-found");
+    allBtn.textContent = secs.every(x => x.classList.contains("is-open")) ? "Collapse all" : "Expand all";
+  };
+  secs.forEach(s => {
+    const h = s.querySelector("h2"), eye = s.querySelector(".eyebrow"), body = document.createElement("div"), head = document.createElement("div");
+    body.className = "sec-body"; body.id = s.id + "-body";
+    while (h.nextSibling) body.append(h.nextSibling);
+    head.className = "sec-head";
+    head.innerHTML = `<span class="sec-ico">${SI[SEC[s.id][0]]}</span><div class="sec-tx"></div><span class="sec-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>`;
+    h.innerHTML = `<button type="button" class="sec-btn" aria-controls="${body.id}">${h.innerHTML}</button>`;
+    const brief = document.createElement("div"); brief.className = "sec-brief";
+    head.children[1].append(eye, h, brief);
+    s.classList.add("sec"); s.append(head, body);
+    drawBrief(s.id); setSec(s, false);
+    h.firstChild.addEventListener("click", () => setSec(s, !s.classList.contains("is-open")));
+    body.addEventListener("beforematch", () => setSec(s, true));
+  });
+  $("secbar").hidden = false;
+  allBtn.addEventListener("click", () => { const open = allBtn.textContent === "Expand all"; secs.forEach(s => setSec(s, open)); });
+  /* menu links and links such as /#publications open the section they point to */
+  const openHash = hash => { const s = secs.find(x => "#" + x.id === hash); if (s) setSec(s, true); return s; };
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) openHash(a.getAttribute("href")); });
+  addEventListener("hashchange", () => openHash(location.hash));
+  { const s = openHash(location.hash); if (s) s.scrollIntoView(); }
+  /* printing shows everything, then puts the page back as it was */
+  let closed = [];
+  addEventListener("beforeprint", () => { closed = secs.filter(s => !s.classList.contains("is-open")); closed.forEach(s => setSec(s, true)); });
+  addEventListener("afterprint", () => { closed.forEach(s => setSec(s, false)); closed = []; });
+
   /* ---------- mobile menu + active section ---------- */
   const nav = $("nav"), mb = $("menu-btn");
   const setMenu = o => { nav.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); };
@@ -471,6 +537,7 @@
         news.splice(i < 0 ? news.length : i, 0, { date: MON[d.getMonth()] + " " + d.getFullYear(), text: `New paper published in <em>${p.journal}</em>: “${p.title}”.` });
       });
       drawNews();
+      drawBrief("publications"); drawBrief("updates");
     }
 
     /* peer review */
@@ -492,7 +559,7 @@
       if (ys.length) { const a = Math.min(...ys), b = Math.max(...ys); r.years = a === b ? String(a) : a + "–" + b; }
       changed = true;
     }
-    if (changed) drawReviews();
+    if (changed) { drawReviews(); drawBrief("publications"); }
   })();
 
   /* Structured data for search engines (ProfilePage + Person) is written by hand in the

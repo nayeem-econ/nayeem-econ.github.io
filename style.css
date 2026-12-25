@@ -386,6 +386,41 @@ input:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 
 .f-copy{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(220,188,120,.6)}
 .f-copy:hover{color:var(--brass)}
 
+/* collapsible sections: icon, title and a short overview; the whole header row is the button */
+.secbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px;font-size:14px;color:var(--muted)}
+.card.sec{padding:0;transition:border-color .2s,box-shadow .2s}
+.card.sec:not(.is-open):hover{border-color:color-mix(in srgb,var(--green) 40%,var(--rule));box-shadow:var(--shadow-lg)}
+.sec-head{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 36px;gap:18px;align-items:start;padding:22px clamp(18px,2.2vw,30px)}
+.sec-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--green-soft);color:var(--green);transition:background .2s,color .2s}
+.sec-ico svg{width:23px;height:23px}
+.is-open .sec-ico{background:var(--deep2);color:var(--brass)}
+.sec .eyebrow{margin-bottom:4px}
+.sec .eyebrow::before{display:none}
+.card.sec h2{font-size:clamp(20px,2vw,25px);margin:0}
+.sec-btn{all:unset;cursor:pointer}
+.sec-btn::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.sec-btn:focus-visible{outline:0}
+.sec-btn:focus-visible::after{outline:2px solid var(--gold);outline-offset:-3px}
+.sec-chev{display:grid;place-items:center;width:36px;height:36px;margin-top:6px;border-radius:50%;border:1px solid var(--rule);color:var(--green);transition:transform .25s,background .2s}
+.sec-chev svg{width:18px;height:18px}
+.sec-head:hover .sec-chev{background:var(--green-soft)}
+.is-open .sec-chev{transform:rotate(180deg)}
+.sec-brief{margin-top:10px;font-size:14.5px;line-height:1.5}
+.is-open .sec-brief{display:none}
+.sec-brief ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.sec-brief li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:baseline}
+.sec-brief small{font-size:13px;font-weight:600;color:var(--gold);text-align:right}
+.sec-brief p{margin:0;color:var(--muted)}
+.sec-brief ul+p{margin-top:8px;font-size:13.5px}
+.thumbs{display:flex;gap:8px;align-items:center}
+.thumbs img{flex:0 1 104px;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:8px}
+.thumbs span{font-weight:600;color:var(--muted);margin-left:4px}
+.sec-body{padding:4px clamp(18px,2.6vw,36px) clamp(22px,2.6vw,36px)}
+.sec-body[hidden=until-found]{display:block!important;content-visibility:hidden;padding-top:0;padding-bottom:0}
+.is-open .sec-body{animation:sec-in .28s ease-out}
+@keyframes sec-in{from{opacity:0;transform:translateY(-6px)}}
+@supports not (content-visibility:hidden){.sec-body[hidden]{display:none!important}}
+
 /* responsive */
 @media (max-width:1420px){.nav a{padding:7px 8px}}
 @media (max-width:1240px){
@@ -430,5 +465,13 @@ input:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 
   .news li{grid-template-columns:minmax(0,1fr);gap:2px}
   .contact-grid,.two-in{grid-template-columns:minmax(0,1fr)}
   .slide{flex-basis:100%}
+  .sec-head{grid-template-columns:40px minmax(0,1fr) 32px;gap:12px;padding:18px 16px}
+  .sec-ico{width:40px;height:40px;border-radius:12px}
+  .sec-chev{width:32px;height:32px}
+  .sec-brief li{grid-template-columns:minmax(0,1fr);gap:0}
+  .sec-brief li+li{padding-top:6px}
+  .sec-brief small{text-align:left}
+  .thumbs img:nth-of-type(n+4){display:none}
+  .thumbs span{display:none}
 }
 @media print{.topbar,.cv-btn,#contact form,.lightbox,.footer{display:none}.layout{display:block}.profile{position:static}}
