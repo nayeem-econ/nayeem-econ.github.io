@@ -21,6 +21,10 @@ The owner writes in Bengali or Banglish. Reply in Bengali. Code, commit messages
 
 Assets: `assets/img/gallery/`, `assets/img/certificates/`, `assets/img/references/`, `assets/papers/` (paper PDFs), `assets/docs/` (letters).
 
+## Design
+
+Navy (`--accent`, `--deep1..3`) with one restrained gold accent (`--gold`, `--brass`) on cool white; no green (the owner found it unattractive). All colours are variables at the top of `style.css`; `cv.html` has its own copies. Source Serif 4 headings, Inter text. Running paragraphs are justified with hyphenation, except narrow ones (gallery captions, conference lines on phones).
+
 ## Content rules for `data.js`
 
 - **Newest item first** in every list (news, publications, gallery, training, conferences).
