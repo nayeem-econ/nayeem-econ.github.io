@@ -408,6 +408,19 @@ window.SITE = {
     }
   ],
 
+  /* COLLABORATE — the invitation above the contact form. icon: "people", "chart", "doc" or "compass".
+     Delete this whole block to hide it. */
+  collaborate: {
+    title: "Let’s work together",
+    text: "Are you working in economics, agricultural economics or a related social science? If you are looking for a research partner, or need a hand with data analysis, report writing or any other part of your research, please feel free to write to me. I would be glad to hear from you.",
+    items: [
+      { icon: "people",  label: "Research collaboration", text: "Joint papers, proposals and projects" },
+      { icon: "chart",   label: "Data analysis",          text: "Survey, panel and time-series data" },
+      { icon: "doc",     label: "Report writing",         text: "Research reports and manuscripts" },
+      { icon: "compass", label: "Research support",       text: "Study design, questionnaires and fieldwork" }
+    ]
+  },
+
   blog: {
     name: "Econbeats",
     url: "https://econbeats.blogspot.com",
