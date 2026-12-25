@@ -160,7 +160,7 @@
     <div>
       <div class="ptop"><div class="ptags"><span class="st ${review ? "press" : ""}">${p.status || (review ? "Under review" : "Published")}</span>${p.badge ? `<span class="st q">${p.badge}</span>` : ""}</div>
         ${p.doi ? `<a class="doi" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI: ${p.doi}${ICON.ext}</a>` : p.pdf ? `<a class="doi" href="${p.pdf}" target="_blank" rel="noopener">Read PDF${ICON.ext}</a>` : p.url ? `<a class="doi" href="${p.url}" target="_blank" rel="noopener">View paper${ICON.ext}</a>` : ""}</div>
-      <h3>${p.title}</h3>
+      <h3>${p.title.replace(/\bCOVID-19\b/g, `<span class="nb">$&</span>`)}</h3>
       <p class="pa">${(p.authors || "").replace("Pramanik, M. N. H.", "<b>Pramanik, M. N. H.</b>")}</p>
       ${p.journal ? `<p class="pj">${p.journal}${p.details ? ` · ${p.details}` : ""}</p>` : ""}
       ${p.summary ? `<details><summary>Key finding</summary><p>${p.summary}</p></details>` : ""}
