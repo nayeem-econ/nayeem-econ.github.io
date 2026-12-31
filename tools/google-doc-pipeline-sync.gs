@@ -20,9 +20,10 @@
  *  - Each section starts with a numbered title: "1. Under review", "2. Ready to submit",
  *    "3. In progress: ...", "4. PhD research ...".
  *  - Under each title, a table: first row = column headings, then ONE ROW PER MANUSCRIPT.
- *    To add a paper, add a row to the right table. Empty rows are not counted.
+ *    To add a paper, add a row to the right table. Empty rows and a
+ *    "No manuscripts in this stage" row are not counted.
  *
- * In the doc, menu "Research pipeline -> Refresh numbers and date" updates the three
+ * In the doc, menu "Research pipeline -> Refresh numbers and date" updates the four
  * number boxes and the "Last updated" date at the top of the doc. The portfolio picks up
  * changes within about 5 minutes. Editing this script later? Deploy -> Manage deployments
  * -> edit -> Version: New version, so the same web address keeps working.
@@ -97,7 +98,9 @@ function countDoc_(doc) {
       for (var r = 1; r < tb.getNumRows(); r++) {
         var row = tb.getRow(r), filled = false;
         for (var k = 1; k < row.getNumCells(); k++) {
-          if (row.getCell(k).getText().trim()) { filled = true; break; }
+          var txt = row.getCell(k).getText().trim();
+          /* a dash or "No manuscripts in this stage" is a placeholder, not a paper */
+          if (txt && !/^[-–—]+$/.test(txt) && !/^no manuscripts?\b/i.test(txt)) { filled = true; break; }
         }
         if (filled) c[cur]++;
       }
@@ -131,7 +134,7 @@ function refreshDoc_(doc) {
   }
   if (sum) {
     var row = sum.getRow(0);
-    var pairs = [["Under review", c.underReview], ["Ready to submit", c.ready], ["In progress", c.inProgress]];
+    var pairs = [["Under review", c.underReview], ["Ready to submit", c.ready], ["Co-authored", c.coauthored], ["PhD papers", c.phd]];
     for (var k = 0; k < row.getNumCells(); k++) {
       var cell = row.getCell(k);
       for (var p = 0; p < pairs.length; p++) {

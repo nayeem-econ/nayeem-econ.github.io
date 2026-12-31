@@ -253,10 +253,10 @@ window.SITE = {
   manuscriptDoc: {
     url: "https://docs.google.com/document/d/1WtdeBzV74h7vq5ScZkJAHriPFkRcQLBdnjHaGVOGME0/edit?usp=sharing",
     countsUrl: "https://script.google.com/macros/s/AKfycbyAuA11FWqGAMxk9xcvHBnlFukouOATRtAqdymskyz2ZmMHPbpRJbRfqOHiO-ohL4iV/exec",
-    updated: "12 Dec 2026",
+    updated: "31 Dec 2026",
     counts: [
-      { key: "underReview", n: 5,  label: "Under review",    note: "Submitted to journals" },
-      { key: "ready",       n: 6,  label: "Ready to submit", note: "Manuscripts complete" },
+      { key: "underReview", n: 11, label: "Under review",    note: "Submitted to journals" },
+      { key: "ready",       n: 0,  label: "Ready to submit", note: "Manuscripts complete" },
       { key: "coauthored",  n: 6,  label: "Co-authored",     note: "In progress" },
       { key: "phd",         n: 10, label: "PhD papers",      note: "First-author target" }
     ]
