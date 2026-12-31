@@ -52,7 +52,7 @@ Charcoal panels (`--deep1..3`) on soft warm white, deep blue links and buttons (
 - File names: lowercase-kebab with place/event and year, e.g. `nikli-kishoreganj-field-survey-2026.jpg`.
 - Resize and compress with Python PIL before committing. Never commit phone originals (3–5 MB).
 - **Never commit the CV PDF**: the repo is public. The CV stays in Google Drive (Restricted); `profile.cv` holds its link.
-- The profile photo is `assets/img/md-nayeem-hasan-pramanik.jpg` (the file name carries the name for Google Images). It is referenced in `data.js`, in `index.html` (static `src`, `og:image`, `twitter:image`, JSON-LD) and in `sitemap.xml`; change all of them together. To force a refresh after replacing it, add or bump a `?v=` query in `data.js` and the favicons' `?v=` in `index.html`.
+- The profile photo is `assets/img/md-nayeem-hasan-pramanik.jpg` (the file name carries the name for Google Images). It is referenced in `data.js`, in `index.html` (static `src`, `og:image`, `twitter:image`, JSON-LD) and in `sitemap.xml`; change all of them together. `assets/img/profile.jpg` is a copy at the old address, which the Econbeats blog loads: keep it and replace it together with the main photo. To force a refresh after replacing it, add or bump a `?v=` query in `data.js` and the favicons' `?v=` in `index.html`.
 
 ## Automatic parts (do not break)
 
